@@ -1,0 +1,63 @@
+import 'package:flutter/foundation.dart';
+import 'package:get_it/get_it.dart';
+import 'package:speakdaily/product/init/config/app_runtime.dart';
+import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
+import 'package:speakdaily/product/services/ai/demo_conversation_ai_service.dart';
+import 'package:speakdaily/product/services/ai/gemini_conversation_ai_service.dart';
+import 'package:speakdaily/product/services/auth_service.dart';
+import 'package:speakdaily/product/services/progress/firestore_progress_service.dart';
+import 'package:speakdaily/product/services/progress/local_progress_service.dart';
+import 'package:speakdaily/product/services/progress/progress_service.dart';
+import 'package:speakdaily/product/services/remote_config_service.dart';
+import 'package:speakdaily/product/services/session/firestore_session_service.dart';
+import 'package:speakdaily/product/services/session/local_session_service.dart';
+import 'package:speakdaily/product/services/session/session_service.dart';
+import 'package:speakdaily/product/services/speech/device_speech_service.dart';
+import 'package:speakdaily/product/services/speech/speech_service.dart';
+import 'package:speakdaily/product/utils/error/console_error_reporter.dart';
+import 'package:speakdaily/product/utils/error/crashlytics_error_reporter.dart';
+import 'package:speakdaily/product/utils/error/error_reporter.dart';
+
+void registerServices(GetIt getIt, AppRuntime runtime) {
+  getIt
+    ..registerSingleton<AppRuntime>(runtime)
+    ..registerLazySingleton<SpeechService>(
+      () => DeviceSpeechService(getIt<ErrorReporter>()),
+    );
+
+  if (runtime.isDemo) {
+    _registerDemo(getIt);
+  } else {
+    _registerLive(getIt);
+  }
+}
+
+void _registerDemo(GetIt getIt) {
+  getIt
+    ..registerLazySingleton<ErrorReporter>(ConsoleErrorReporter.new)
+    ..registerLazySingleton<SessionService>(LocalSessionService.new)
+    ..registerLazySingleton<ProgressService>(LocalProgressService.new)
+    ..registerFactory<ConversationAiService>(DemoConversationAiService.new);
+}
+
+void _registerLive(GetIt getIt) {
+  getIt
+    ..registerLazySingleton<ErrorReporter>(
+      () => kIsWeb ? const ConsoleErrorReporter() : CrashlyticsErrorReporter(),
+    )
+    ..registerLazySingleton<AuthService>(AuthService.new)
+    ..registerLazySingleton<RemoteConfigService>(
+      () => RemoteConfigService(getIt<ErrorReporter>()),
+    )
+    ..registerLazySingleton<SessionService>(
+      () => FirestoreSessionService(getIt<AuthService>()),
+    )
+    ..registerLazySingleton<ProgressService>(
+      () => FirestoreProgressService(getIt<AuthService>()),
+    )
+    ..registerFactory<ConversationAiService>(
+      () => GeminiConversationAiService(
+        getIt<RemoteConfigService>().modelSettings,
+      ),
+    );
+}

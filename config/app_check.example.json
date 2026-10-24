@@ -1,0 +1,4 @@
+{
+  "APP_CHECK_DEBUG_TOKEN": "<Firebase Console App Check debug token>",
+  "RECAPTCHA_SITE_KEY": "<web release için reCAPTCHA Enterprise anahtarı>"
+}

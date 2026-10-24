@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Her kullanıcı yalnızca kendi verisine erişir. Ayrıntı: speakdaily-data skill'i, § 12.3 ve T3.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedInAs(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function onlyKeys(allowed) {
+      return request.resource.data.keys().hasOnly(allowed);
+    }
+
+    match /users/{userId} {
+      allow read: if signedInAs(userId);
+      allow create, update: if signedInAs(userId)
+        && onlyKeys(['streakDays', 'todaySeconds', 'lastPracticeDay'])
+        && request.resource.data.streakDays is int
+        && request.resource.data.todaySeconds is int
+        && request.resource.data.lastPracticeDay is string;
+
+      match /sessions/{sessionId} {
+        allow read: if signedInAs(userId);
+        allow create: if signedInAs(userId)
+          && onlyKeys(['scenarioId', 'level', 'status', 'turnCount', 'createdAt'])
+          && request.resource.data.status == 'active'
+          && request.resource.data.turnCount == 0;
+        allow update: if signedInAs(userId)
+          && onlyKeys([
+            'scenarioId', 'level', 'status', 'turnCount', 'createdAt',
+            'durationSeconds', 'feedback', 'completedAt'
+          ])
+          && request.resource.data.scenarioId == resource.data.scenarioId
+          && request.resource.data.status in ['active', 'completed'];
+
+        match /turns/{turnId} {
+          allow read: if signedInAs(userId);
+          allow create: if signedInAs(userId)
+            && onlyKeys(['role', 'text', 'createdAt'])
+            && request.resource.data.role in ['user', 'assistant']
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 2000;
+        }
+      }
+    }
+  }
+}

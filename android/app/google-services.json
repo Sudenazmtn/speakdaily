@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "176760555889",
+    "project_id": "speakdaily-1ab3",
+    "storage_bucket": "speakdaily-1ab3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:176760555889:android:d6e67d7212c35429290ed0",
+        "android_client_info": {
+          "package_name": "com.speakdaily.speakdaily"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvGJgRV2m4JtJR42VpWO1C_1wAOU4KAFo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

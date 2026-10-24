@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "remoteconfig": {
+    "template": "remoteconfig.template.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "speakdaily-1ab3",
+          "appId": "1:176760555889:android:d6e67d7212c35429290ed0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "speakdaily-1ab3",
+          "configurations": {
+            "android": "1:176760555889:android:d6e67d7212c35429290ed0",
+            "ios": "1:176760555889:ios:dfad09b2f986030d290ed0",
+            "web": "1:176760555889:web:644bf12ece018e88290ed0"
+          }
+        }
+      }
+    }
+  }
+}

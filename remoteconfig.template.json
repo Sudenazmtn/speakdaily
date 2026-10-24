@@ -1,0 +1,19 @@
+{
+  "parameters": {
+    "gemini_chat_model": {
+      "defaultValue": { "value": "gemini-3.5-flash" },
+      "description": "Sohbet partneri Gemini modeli (Firebase AI Logic model listesinden).",
+      "valueType": "STRING"
+    },
+    "gemini_feedback_model": {
+      "defaultValue": { "value": "gemini-3.5-flash" },
+      "description": "Oturum sonu rapor modeli.",
+      "valueType": "STRING"
+    },
+    "gemini_chat_thinking_level": {
+      "defaultValue": { "value": "low" },
+      "description": "Sohbet modelinin düşünme seviyesi: minimal | low | medium | high | default.",
+      "valueType": "STRING"
+    }
+  }
+}

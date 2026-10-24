@@ -1,0 +1,69 @@
+# SpeakDaily — Kurulum
+
+Firebase projesi: **`speakdaily-1ab3`** ([Console](https://console.firebase.google.com/project/speakdaily-1ab3/overview)). Android, iOS ve web uygulamaları kayıtlı; `lib/firebase_options.dart` ve `android/app/google-services.json` üretildi.
+
+Firebase'e ulaşılamazsa ya da App Check etkinleşmezse uygulama **demo modunda** açılır ve nedenini ana sayfada gösterir.
+
+## 1. Çalıştır
+
+```bash
+flutter pub get
+dart pub global activate rps
+rps gen
+flutter run -d chrome --dart-define-from-file=config/app_check.local.json
+```
+
+`config/app_check.local.json` App Check debug token'ını içerir ve **repoya girmez** (`.gitignore`). Yeni bir bilgisayarda `config/app_check.example.json`'ı kopyalayıp kendi token'ını yaz.
+
+Mikrofon için gerçek bir telefon ya da Chrome kullan; emülatörlerde konuşma tanıma çoğu zaman çalışmaz. Konuşma tanıma yoksa klavyeyle devam edebilirsin.
+
+## 2. CLI ile yapılanlar (tekrar gerekirse)
+
+```bash
+firebase use speakdaily-1ab3
+firebase deploy --only firestore:rules      # firestore.rules
+firebase deploy --only remoteconfig         # remoteconfig.template.json
+```
+
+- **Remote Config** parametreleri `remoteconfig.template.json` dosyasında kod olarak tutulur. Model değiştirmek için dosyayı düzenle ve `firebase deploy --only remoteconfig` çalıştır (ya da Console'dan değiştir). Değişiklik uygulamanın bir sonraki açılışında geçerli olur.
+
+  | Parametre | Varsayılan |
+  |---|---|
+  | `gemini_chat_model` | `gemini-3.5-flash` |
+  | `gemini_feedback_model` | `gemini-3.5-flash` |
+  | `gemini_chat_thinking_level` | `low` |
+
+- **Firestore** veritabanı `(default)`, konum `nam5`.
+- **Android debug SHA-1 / SHA-256** parmak izleri Android uygulamasına eklendi. Release imzası oluşturunca onunkini de ekle:
+  ```bash
+  firebase apps:android:sha:create 1:176760555889:android:d6e67d7212c35429290ed0 <SHA-256>
+  ```
+
+## 3. Console'da yapılacaklar
+
+1. **AI Logic** → *Get started* → **Gemini Developer API** sağlayıcısını seç ve etkinleştir (Spark planında çalışır). Ardından *Settings* → kullanıcı başına istek sınırını düşük tut.
+2. **Authentication** → *Get started* → *Sign-in method* → **Anonymous** → etkinleştir.
+3. **App Check** — 2 Kasım 2026'dan itibaren AI Logic için zorunlu:
+   - *Apps* sekmesinde her uygulamayı kaydet:
+     - Android → **Play Integrity**
+     - iOS → **App Attest** (bunun için Apple Team ID gerekir)
+     - Web → **reCAPTCHA Enterprise** (klasik v3 kullanımdan kalktı): [Google Cloud → Fraud Defense](https://console.cloud.google.com/security/recaptcha?project=speakdaily-1ab3) sayfasında API'yi etkinleştir, **Web** türünde, puan tabanlı ("checkbox challenge" kapalı) bir anahtar oluştur. Alan adları: `speakdaily-1ab3.web.app` ve `speakdaily-1ab3.firebaseapp.com`. `localhost` ekleme; geliştirmede debug token kullanılır. Anahtarı App Check'te web uygulamasını **reCAPTCHA Enterprise** ile kaydederken gir.
+   - Her uygulamanın menüsünden **Manage debug tokens** → `config/app_check.local.json` içindeki token'ı ekle.
+   - Uygulama canlı modda sorunsuz çalıştıktan sonra **APIs → Firebase AI Logic → Enforce**'u aç.
+4. **Crashlytics** → etkinleştir (mobil; debug derlemede toplama kapalıdır).
+
+## 4. Release derlemeleri
+
+```bash
+flutter build web --dart-define=RECAPTCHA_SITE_KEY=<reCAPTCHA-Enterprise-anahtarı>
+flutter build apk
+```
+
+Web release derlemesi reCAPTCHA anahtarı olmadan canlı moda geçmez. Release derlemede debug token kullanılmaz; Play Integrity / App Attest / reCAPTCHA devreye girer.
+
+## Notlar
+
+- Uygulamada **Gemini API anahtarı yok**. Erişim Firebase AI Logic proxy'si ve App Check ile korunur. `firebase_options.dart` içindeki Firebase anahtarı bir şifre değil, proje kimliğidir. Google Cloud Console'da bu anahtarı paket adı / alan adıyla sınırlamak iyi olur.
+- iOS: Firebase SDK güncel sürümlerde iOS 15+ ister. Gerekirse `ios/Podfile` içinde `platform :ios, '15.0'` ayarla.
+- Oturum sınırı (20 tur), metin uzunluğu ve günlük hedef `lib/product/utils/constants/app_constants.dart` içinde.
+- Kodlama kuralları `.claude/skills/` altındaki SpeakDaily skill'lerindedir; özet için `README.md`.

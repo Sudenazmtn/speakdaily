@@ -1,0 +1,5 @@
+scripts:
+  clean: flutter clean && flutter pub get
+  gen: dart run build_runner build --delete-conflicting-outputs
+  lang: dart run easy_localization:generate -O lib/product/init/localization -f keys -o locale_keys.g.dart --source-dir assets/locales
+  rules: dart run tools/rules/check_rules.dart --all --baseline tools/rules/baseline.json
