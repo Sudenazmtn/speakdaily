@@ -20,8 +20,8 @@ Kural ihlali gibi görünen ama izinli durumlar. Yeni istisna gerekiyorsa satır
 | § 15 `Page` suffix | `AppPage` — GoRouter `CustomTransitionPage` tipini extend eder |
 | § 9A | `product/components/**`, `init/theme/**` ve `utils/constants/` kaynak dosyaları — yasaklı API'leri yalnızca bunlar çağırır |
 | § 9A buton | `IconButton` ve `TextButton` (üst bar "Bitir", hata çubuğu "Tekrar dene") — temadan stillenir, `styleFrom` almaz |
-| § 4.1 durum enum'u | `ConversationPhase` — tur motoru domain durum makinesidir (§ 20.5) |
-| § 7.4 unawaited | Konuşma turlarının best-effort Firestore yazımı (`ConversationRecorder`); arka planda Remote Config indirme; `CrashlyticsErrorReporter` içindeki Crashlytics çağrıları; animasyon controller'ları |
+| § 4.1 durum enum'u | `ConversationPhase` (tur motoru, § 20.5) ve `AuthStatus` (oturum, § 4.5) — domain durum makineleri |
+| § 7.4 unawaited | Konuşma turlarının best-effort Firestore yazımı (`ConversationRecorder`); arka planda Remote Config indirme; `CrashlyticsErrorReporter` içindeki Crashlytics çağrıları; `StreamListenable.dispose` içindeki abonelik iptali; animasyon controller'ları |
 | § 8 sayı | Enum tanımları, token / spec dosyaları (`utils/constants/`), `color_ext` |
 | § 14 metin | Marka adı `SpeakDaily`; AI prompt metinleri (İngilizce, lokalize edilmez) |
 | § 12.1 Firebase | `init/firebase/` (Firebase + App Check başlatma), `crashlytics_error_reporter.dart` |

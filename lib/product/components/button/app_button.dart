@@ -3,11 +3,15 @@ import 'package:speakdaily/product/components/feedback/app_loading_indicator.dar
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_gradients.dart';
+import 'package:speakdaily/product/utils/constants/app_max_lines.dart';
+import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_radius.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
 import 'package:speakdaily/product/utils/constants/app_shadows.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 import 'package:speakdaily/product/utils/extensions/context_ext.dart';
+
+enum AppButtonVariant { primary, secondary }
 
 final class AppButton extends StatefulWidget {
   const new({
@@ -17,6 +21,7 @@ final class AppButton extends StatefulWidget {
     this.icon,
     this.isLoading = false,
     this.gradient = AppGradients.primary,
+    this.variant = AppButtonVariant.primary,
   });
 
   final String label;
@@ -24,6 +29,7 @@ final class AppButton extends StatefulWidget {
   final IconData? icon;
   final bool isLoading;
   final LinearGradient gradient;
+  final AppButtonVariant variant;
 
   @override
   State<AppButton> createState() => _AppButtonState();
@@ -36,6 +42,24 @@ final class _AppButtonState extends State<AppButton> {
 
   void _setPressed(bool value) {
     if (_pressed != value) setState(() => _pressed = value);
+  }
+
+  BoxDecoration get _decoration {
+    if (widget.variant == AppButtonVariant.secondary) {
+      return const BoxDecoration(
+        color: AppColors.surfaceHigh,
+        borderRadius: AppRadius.allXXL,
+        border: Border.fromBorderSide(BorderSide(color: AppColors.stroke)),
+      );
+    }
+    return BoxDecoration(
+      gradient: widget.gradient,
+      borderRadius: AppRadius.allXXL,
+      boxShadow: AppShadows.glow(
+        widget.gradient.colors.first,
+        strength: _pressed ? AppRatios.glowSoft : AppRatios.buttonGlow,
+      ),
+    );
   }
 
   @override
@@ -53,14 +77,7 @@ final class _AppButtonState extends State<AppButton> {
           duration: AppDurations.fast,
           child: Container(
             height: AppSizes.buttonHeight,
-            decoration: BoxDecoration(
-              gradient: widget.gradient,
-              borderRadius: AppRadius.allXXL,
-              boxShadow: AppShadows.glow(
-                widget.gradient.colors.first,
-                strength: _pressed ? AppRatios.glowSoft : AppRatios.buttonGlow,
-              ),
-            ),
+            decoration: _decoration,
             child: Center(
               child: widget.isLoading
                   ? const AppLoadingIndicator.inline(color: AppColors.white)
@@ -82,16 +99,25 @@ final class _ButtonLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = this.icon;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSizes.xs,
-      children: [
-        if (icon != null) Icon(icon, color: AppColors.white),
-        Text(
-          label,
-          style: context.textTheme.labelLarge?.copyWith(color: AppColors.white),
-        ),
-      ],
+    return Padding(
+      padding: AppPaddings.horizontalM,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSizes.xs,
+        children: [
+          if (icon != null) Icon(icon, color: AppColors.white),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: AppMaxLines.single,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.labelLarge?.copyWith(
+                color: AppColors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

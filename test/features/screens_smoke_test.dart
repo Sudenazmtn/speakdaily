@@ -3,18 +3,27 @@ import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
+import 'package:speakdaily/features/auth/view/login_view.dart';
+import 'package:speakdaily/features/auth/view/register_view.dart';
+import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
 import 'package:speakdaily/features/conversation/widget/chat_bubble.dart';
 import 'package:speakdaily/features/conversation/widget/text_reply_bar.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
+import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/theme/app_theme.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
+import 'package:speakdaily/product/services/auth/auth_service.dart';
+import 'package:speakdaily/product/services/auth/local_auth_service.dart';
 import 'package:speakdaily/product/services/progress/local_progress_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
 import 'package:speakdaily/product/services/session/local_session_service.dart';
@@ -49,6 +58,8 @@ void main() {
     await EasyLocalization.ensureInitialized();
   });
 
+  late AuthCubit authCubit;
+
   setUp(() async {
     await getIt.reset();
     getIt
@@ -59,8 +70,12 @@ void main() {
       ..registerSingleton<SpeechService>(FakeSpeechService())
       ..registerSingleton<SessionService>(LocalSessionService())
       ..registerSingleton<ProgressService>(LocalProgressService())
+      ..registerSingleton<AuthService>(LocalAuthService())
       ..registerFactory<ConversationAiService>(FakeConversationAi.new);
+    authCubit = AuthCubit(getIt<AuthService>());
   });
+
+  tearDown(() => authCubit.close());
 
   Future<void> pumpScreen(WidgetTester tester, Widget screen) async {
     tester.view
@@ -74,13 +89,18 @@ void main() {
         startLocale: turkish,
         path: 'assets/locales',
         assetLoader: const _FileAssetLoader(),
-        child: Builder(
-          builder: (context) => MaterialApp(
-            theme: AppTheme.dark,
-            locale: context.locale,
-            supportedLocales: context.supportedLocales,
-            localizationsDelegates: context.localizationDelegates,
-            home: screen,
+        child: BlocProvider.value(
+          value: authCubit,
+          child: Builder(
+            builder: (context) => MaterialApp.router(
+              theme: AppTheme.dark,
+              locale: context.locale,
+              supportedLocales: context.supportedLocales,
+              localizationsDelegates: context.localizationDelegates,
+              routerConfig: GoRouter(
+                routes: [GoRoute(path: '/', builder: (_, _) => screen)],
+              ),
+            ),
           ),
         ),
       ),
@@ -123,5 +143,43 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(ChatBubble), findsNWidgets(3));
     expect(find.text(FakeConversationAi.reply), findsOneWidget);
+  });
+
+  testWidgets('home reloads progress when the signed-in user changes', (
+    tester,
+  ) async {
+    final progress = CountingProgressService();
+    getIt
+      ..unregister<ProgressService>()
+      ..registerSingleton<ProgressService>(progress);
+    final auth = getIt<AuthService>();
+    await auth.continueAsGuest();
+    await pumpScreen(tester, const HomeView());
+    final guestLoads = progress.loadCount;
+
+    await auth.signOut();
+    await auth.continueWithGoogle();
+    await tester.runAsync(() => Future<void>.delayed(loadStep));
+    await tester.pump(settle);
+
+    expect(progress.loadCount, greaterThan(guestLoads));
+  });
+
+  testWidgets('auth screens render on a phone without overflow', (
+    tester,
+  ) async {
+    for (final screen in const [WelcomeView(), LoginView(), RegisterView()]) {
+      await pumpScreen(tester, screen);
+      expect(tester.takeException(), isNull, reason: '${screen.runtimeType}');
+    }
+  });
+
+  testWidgets('register form validates before submitting', (tester) async {
+    await pumpScreen(tester, const RegisterView());
+    await tester.tap(find.byType(AppButton).first);
+    await tester.pump(settle);
+
+    expect(find.text('Adını yaz.'), findsOneWidget);
+    expect(authCubit.state.user, isNull);
   });
 }

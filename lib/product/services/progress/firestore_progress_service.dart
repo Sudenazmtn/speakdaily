@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:speakdaily/product/models/progress_model.dart';
-import 'package:speakdaily/product/services/auth_service.dart';
+import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
 import 'package:speakdaily/product/utils/enums/firebase_enum.dart';
 import 'package:speakdaily/product/utils/helpers/streak_calculator.dart';

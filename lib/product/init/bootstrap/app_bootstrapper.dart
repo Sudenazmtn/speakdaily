@@ -11,17 +11,10 @@ abstract final class AppBootstrapper {
   }
 
   static Future<void> start() async {
-    if (DIManager.runtime.isDemo) return;
-    await Future.wait([_signIn(), _loadModelSettings()]);
-  }
-
-  static Future<void> _signIn() async {
-    try {
-      final userId = await DIManager.authService.ensureSignedIn();
-      DIManager.errorReporter.setUserId(userId);
-    } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Bootstrap.signIn');
-    }
+    await Future.wait([
+      DIManager.authCubit.ready,
+      if (!DIManager.runtime.isDemo) _loadModelSettings(),
+    ]);
   }
 
   static Future<void> _loadModelSettings() async {

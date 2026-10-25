@@ -1,8 +1,9 @@
+import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/di/service_registration.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
-import 'package:speakdaily/product/services/auth_service.dart';
+import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
 import 'package:speakdaily/product/services/remote_config_service.dart';
 import 'package:speakdaily/product/services/session/session_service.dart';
@@ -23,6 +24,8 @@ abstract final class DIManager {
   static SessionService get sessionService => getIt<SessionService>();
   static ProgressService get progressService => getIt<ProgressService>();
   static SpeechService get speechService => getIt<SpeechService>();
+
+  static AuthCubit get authCubit => getIt<AuthCubit>();
 
   static ConversationAiService createConversationAi() =>
       getIt<ConversationAiService>();

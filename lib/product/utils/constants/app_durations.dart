@@ -16,6 +16,8 @@ final class AppDurations {
   static const waveCycle = Duration(seconds: 4);
   static const rippleCycle = Duration(milliseconds: 1800);
 
+  static const authReadyTimeout = Duration(seconds: 5);
+  static const heroPulse = Duration(milliseconds: 2400);
   static const speechPause = Duration(seconds: 3);
   static const ttsVoiceLoadRetry = Duration(milliseconds: 250);
   static const speechListenLimit = Duration(seconds: 45);

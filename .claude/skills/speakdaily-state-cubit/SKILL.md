@@ -23,7 +23,7 @@ enum ViewStatus { initial, loading, success, failure }
 
 - Feature'a özel yükleme enum'u (`HomeStatus`) ve `isLoading` bool'u **yazılmaz**; `status.isLoading` kullanılır.
 - Ekran hem veri yüklüyor hem aksiyon yapıyorsa iki alan tutulur: `status` (yükleme) ve `actionStatus` / anlamlı adlı ikinci alan (ör. `ConversationState.reportStatus`).
-- **Tek istisna — tur motoru:** konuşmanın sırası (`idle → listening → thinking → speaking`) bir yükleme durumu değil, domain durum makinesidir; `ConversationPhase` enum'u ile tutulur (§ 20.5). Yeni bir durum makinesi gerekiyorsa önce skill'e eklenir.
+- **İstisna — domain durum makineleri:** yükleme durumu olmayan iki durum makinesi kendi enum'unu kullanır. Tur motoru `ConversationPhase` (`idle → listening → thinking → speaking`, § 20.5); oturum `AuthStatus` (`unknown → signedOut ↔ guest → member`, § 4.5). Yeni bir durum makinesi gerekiyorsa önce skill'e eklenir.
 
 ```dart
 @freezed
@@ -76,7 +76,7 @@ final class HomeCubit extends Cubit<HomeState> {
 
 | Tür | Ne zaman | Nasıl |
 |-----|----------|-------|
-| **Global** (DI singleton) | Uygulama boyunca yaşayan ve birçok ekranın okuduğu state | Bugün **yok**. Eklenecekse gerekçe PR'da yazılır, `DIManager`'a getter eklenir |
+| **Global** (DI singleton) | Uygulama boyunca yaşayan ve birçok ekranın okuduğu state | Bugün yalnızca `AuthCubit` (oturum: router yönlendirmesi, ana sayfa selamlaması, hesap ekranı okur). `DIManager.authCubit` ile erişilir, `App`'te `BlocProvider.value` ile tüm ağaca verilir. Yeni global cubit gerekçesiyle eklenir |
 | **Ekran kapsamlı** (varsayılan) | Ana sayfa, konuşma oturumu, rapor | DI'a kaydedilmez; view'da `BlocProvider(create: (_) => XCubit(...)..load().ignore())` |
 
 Konuşma oturumu ekran kapsamlıdır: ekrandan çıkınca cubit kapanır, dinleme ve seslendirme durur.
@@ -130,6 +130,14 @@ BlocBuilder<HomeCubit, HomeState>(
 Her async UI **loading / error / empty / data** durumlarını kapsar. Konuşma ekranında: oturum açılırken küre "hazırlanıyor" durumunda, açılış başarısızsa `ErrorRetry`, tur hatalarında ekran korunur ve `ConversationErrorBar` "tekrar dene" sunar.
 
 Tek seferlik yan etkiler (rapor sheet'ini açmak, snackbar) `BlocListener` ile yapılır; `listenWhen` ile yalnızca ilgili alan değişince tetiklenir.
+
+### 4.5 Oturum ve Auth Akışı
+
+- **`AuthCubit` (global):** `AuthService.authStateChanges()`'i dinler, `AuthState(status, user)` yayar ve `ErrorReporter.setUserId`'yi günceller. Açılışta `AppBootstrapper.start()` ilk oturum olayını (`ready`) bekler; böylece ilk ekran doğru açılır.
+- **`AuthFormCubit` (ekran kapsamlı):** karşılama, giriş, kayıt ve şifre sıfırlama ekranlarının her biri kendi örneğini oluşturur. Tek metot `_run(method, action)` kalıbı: `actionStatus` + `activeMethod` (hangi butonun yüklendiği) + `errorMessage`. İptal edilen Google girişi (`AuthException(AuthError.cancelled)`) hata göstermez.
+- **Navigasyon state'ten gelir:** başarılı girişten sonra ekran kendisi yönlendirme yapmaz; oturum değişince router `AuthRedirect` (`lib/product/init/router/auth_redirect.dart`) ile doğru sayfaya geçer. Ekran yalnızca geri bildirim (snackbar) gösterir.
+- **Misafir → hesap:** misafir (anonim) kullanıcı kayıt olunca veya Google ile girince hesap **bağlanır** (aynı `uid`), Firestore verisi korunur. Var olan bir hesaba giriş yaparsa misafir verisi taşınmaz; giriş ekranı bunu `AuthNotice` ile söyler.
+- Form controller'ları widget'ta tutulur, doğrulama `AuthValidators` ile; cubit yalnızca son değerleri alır.
 
 ---
 

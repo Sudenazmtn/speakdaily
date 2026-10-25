@@ -1,10 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
+import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/ai/demo_conversation_ai_service.dart';
 import 'package:speakdaily/product/services/ai/gemini_conversation_ai_service.dart';
-import 'package:speakdaily/product/services/auth_service.dart';
+import 'package:speakdaily/product/services/auth/auth_service.dart';
+import 'package:speakdaily/product/services/auth/firebase_auth_service.dart';
+import 'package:speakdaily/product/services/auth/local_auth_service.dart';
 import 'package:speakdaily/product/services/progress/firestore_progress_service.dart';
 import 'package:speakdaily/product/services/progress/local_progress_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
@@ -30,11 +33,17 @@ void registerServices(GetIt getIt, AppRuntime runtime) {
   } else {
     _registerLive(getIt);
   }
+
+  getIt.registerLazySingleton<AuthCubit>(
+    () => AuthCubit(getIt<AuthService>()),
+    dispose: (cubit) => cubit.close(),
+  );
 }
 
 void _registerDemo(GetIt getIt) {
   getIt
     ..registerLazySingleton<ErrorReporter>(ConsoleErrorReporter.new)
+    ..registerLazySingleton<AuthService>(LocalAuthService.new)
     ..registerLazySingleton<SessionService>(LocalSessionService.new)
     ..registerLazySingleton<ProgressService>(LocalProgressService.new)
     ..registerFactory<ConversationAiService>(DemoConversationAiService.new);
@@ -45,7 +54,7 @@ void _registerLive(GetIt getIt) {
     ..registerLazySingleton<ErrorReporter>(
       () => kIsWeb ? const ConsoleErrorReporter() : CrashlyticsErrorReporter(),
     )
-    ..registerLazySingleton<AuthService>(AuthService.new)
+    ..registerLazySingleton<AuthService>(FirebaseAuthService.new)
     ..registerLazySingleton<RemoteConfigService>(
       () => RemoteConfigService(getIt<ErrorReporter>()),
     )

@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/models/session_feedback_model.dart';
-import 'package:speakdaily/product/services/auth_service.dart';
+import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/services/session/session_service.dart';
 import 'package:speakdaily/product/utils/enums/firebase_enum.dart';
 

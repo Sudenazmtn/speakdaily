@@ -25,4 +25,15 @@ final class AppIcons {
   static const IconData interview = Icons.work_rounded;
   static const IconData smallTalk = Icons.waving_hand_rounded;
   static const IconData travel = Icons.flight_takeoff_rounded;
+  static const IconData email = Icons.alternate_email_rounded;
+  static const IconData lock = Icons.lock_outline_rounded;
+  static const IconData person = Icons.person_outline_rounded;
+  static const IconData visibility = Icons.visibility_outlined;
+  static const IconData visibilityOff = Icons.visibility_off_outlined;
+  static const IconData google = Icons.g_mobiledata_rounded;
+  static const IconData logout = Icons.logout_rounded;
+  static const IconData info = Icons.info_outline_rounded;
+  static const IconData cloud = Icons.cloud_done_outlined;
+  static const IconData mailSent = Icons.mark_email_read_outlined;
+  static const IconData feedback = Icons.insights_rounded;
 }

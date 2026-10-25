@@ -7,6 +7,9 @@ final class AppConstants {
   static const maxUserTextLength = 500;
   static const dailyGoalMinutes = 10;
 
+  static const minPasswordLength = 8;
+  static const maxDisplayNameLength = 40;
+
   static const speechLocaleId = 'en_US';
   static const ttsLanguage = 'en-US';
   static const ttsRateMobile = 0.45;

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
 import 'package:speakdaily/features/home/cubit/home_cubit.dart';
 import 'package:speakdaily/features/home/cubit/home_state.dart';
 import 'package:speakdaily/features/home/widget/home_content.dart';
@@ -14,10 +15,16 @@ final class HomeView extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => HomeCubit()..load().ignore(),
-    child: const _HomeBody(),
-  );
+  Widget build(BuildContext context) {
+    final userId = context.select<AuthCubit, String?>(
+      (cubit) => cubit.state.user?.uid,
+    );
+    return BlocProvider(
+      key: ValueKey(userId),
+      create: (_) => HomeCubit()..load().ignore(),
+      child: const _HomeBody(),
+    );
+  }
 }
 
 final class _HomeBody extends StatelessWidget {
