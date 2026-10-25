@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
+import 'package:speakdaily/product/utils/error/auth_exception.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
 abstract final class ErrorMessageMapper {
@@ -11,6 +12,7 @@ abstract final class ErrorMessageMapper {
 
   static String _keyOf(Object error) => switch (error) {
     final ConversationException e => _fromConversation(e.error),
+    final AuthException e => _fromAuthError(e.error),
     QuotaExceeded() => LocaleKeys.errors_quotaExceeded,
     InvalidApiKey() ||
     ServiceApiNotEnabled() ||
@@ -32,11 +34,29 @@ abstract final class ErrorMessageMapper {
     ConversationError.speechUnavailable => LocaleKeys.errors_speechUnavailable,
   };
 
+  static String _fromAuthError(AuthError error) => switch (error) {
+    AuthError.cancelled => LocaleKeys.errors_unknown,
+    AuthError.invalidCredentials => LocaleKeys.errors_wrongCredentials,
+    AuthError.emailInUse => LocaleKeys.errors_emailInUse,
+    AuthError.accountExists => LocaleKeys.errors_accountExists,
+    AuthError.notSignedIn => LocaleKeys.errors_unauthorized,
+  };
+
   static String _fromAuth(String code) => switch (code) {
     'network-request-failed' => LocaleKeys.errors_network,
     'too-many-requests' => LocaleKeys.errors_quotaExceeded,
+    'invalid-credential' ||
+    'invalid-login-credentials' ||
+    'wrong-password' ||
+    'user-not-found' => LocaleKeys.errors_wrongCredentials,
+    'email-already-in-use' => LocaleKeys.errors_emailInUse,
+    'credential-already-in-use' || 'account-exists-with-different-credential' =>
+      LocaleKeys.errors_accountExists,
+    'weak-password' => LocaleKeys.errors_weakPassword,
+    'invalid-email' => LocaleKeys.errors_invalidEmail,
+    'user-disabled' => LocaleKeys.errors_userDisabled,
     'operation-not-allowed' ||
-    'admin-restricted-operation' => LocaleKeys.errors_unauthorized,
+    'admin-restricted-operation' => LocaleKeys.errors_providerDisabled,
     _ => LocaleKeys.errors_unknown,
   };
 
