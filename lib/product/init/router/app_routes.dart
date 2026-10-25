@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:speakdaily/features/account/view/account_view.dart';
+import 'package:speakdaily/features/auth/view/forgot_password_view.dart';
+import 'package:speakdaily/features/auth/view/login_view.dart';
+import 'package:speakdaily/features/auth/view/register_view.dart';
+import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/product/init/router/app_page.dart';
@@ -24,5 +29,55 @@ final class ConversationRoute extends GoRouteData with $ConversationRoute {
   @override
   AppPage buildPage(BuildContext context, GoRouterState state) {
     return AppPage(child: ConversationView(scenarioId: scenarioId));
+  }
+}
+
+@TypedGoRoute<WelcomeRoute>(path: WelcomeRoute.path)
+final class WelcomeRoute extends GoRouteData with $WelcomeRoute {
+  const new();
+  static const String path = '/welcome';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const WelcomeView());
+  }
+}
+
+@TypedGoRoute<LoginRoute>(path: LoginRoute.path)
+final class LoginRoute extends GoRouteData with $LoginRoute {
+  const new();
+  static const String path = '/login';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const LoginView());
+  }
+}
+
+@TypedGoRoute<RegisterRoute>(path: RegisterRoute.path)
+final class RegisterRoute extends GoRouteData with $RegisterRoute {
+  const new();
+  static const String path = '/register';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const RegisterView());
+  }
+}
+
+@TypedGoRoute<ForgotPasswordRoute>(path: ForgotPasswordRoute.path)
+final class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
+  const new();
+  static const String path = '/forgot-password';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const ForgotPasswordView());
+  }
+}
+
+@TypedGoRoute<AccountRoute>(path: AccountRoute.path)
+final class AccountRoute extends GoRouteData with $AccountRoute {
+  const new();
+  static const String path = '/account';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const AccountView());
   }
 }
