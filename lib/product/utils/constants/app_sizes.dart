@@ -32,4 +32,6 @@ final class AppSizes {
   static const rippleBorder = 2.0;
   static const sheetHandleWidth = 40.0;
   static const bubbleTail = 4.0;
+  static const authMaxWidth = 440.0;
+  static const dividerThickness = 1.0;
 }
