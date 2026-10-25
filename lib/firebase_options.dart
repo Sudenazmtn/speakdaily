@@ -69,6 +69,9 @@ class DefaultFirebaseOptions {
     messagingSenderId: '176760555889',
     projectId: 'speakdaily-1ab3',
     storageBucket: 'speakdaily-1ab3.firebasestorage.app',
+    androidClientId: '176760555889-6n5225o3sgrcjbio6lnjvjf678isj7lg.apps.googleusercontent.com',
+    iosClientId: '176760555889-gf79km0k63p1pnf19ra62lv39srqprre.apps.googleusercontent.com',
     iosBundleId: 'com.speakdaily.speakdaily',
   );
+
 }
