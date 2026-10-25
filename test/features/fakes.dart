@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
+import 'package:speakdaily/product/models/progress_model.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/models/session_feedback_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
+import 'package:speakdaily/product/services/progress/progress_service.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
 
 final class FakeConversationAi implements ConversationAiService {
@@ -78,4 +80,17 @@ final class FakeSpeechService implements SpeechService {
     _onResult = null;
     _onDone = null;
   }
+}
+
+final class CountingProgressService implements ProgressService {
+  int loadCount = 0;
+
+  @override
+  Future<ProgressModel> getProgress() async {
+    loadCount++;
+    return const ProgressModel();
+  }
+
+  @override
+  Future<void> recordPractice(Duration practice) async {}
 }
