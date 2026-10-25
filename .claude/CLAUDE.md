@@ -6,9 +6,9 @@
 
 ## Proje Bilgisi
 
-- **Domain:** Türkçe konuşanlar için yapay zekâ destekli, sesli İngilizce konuşma pratiği. Kullanıcı bir senaryo seçer, AI partnerle sırayla (turn-based) konuşur, oturum sonunda dil bilgisi / doğal ifade / kelime raporu alır.
+- **Domain:** Türkçe konuşanlar için yapay zekâ destekli, sesli İngilizce konuşma pratiği. Kullanıcı misafir olarak başlar ya da hesapla girer (misafir ilerlemesi hesaba taşınır), bir senaryo seçer, AI partnerle sırayla (turn-based) konuşur, oturum sonunda dil bilgisi / doğal ifade / kelime raporu alır.
 - **Platform:** Flutter (iOS, Android, web)
-- **Backend:** Firebase (Firestore, Auth (anonim), AI Logic + Gemini, Remote Config, App Check, Crashlytics). Ayrı sunucu yok.
+- **Backend:** Firebase (Firestore, Auth (e-posta, Google, misafir), AI Logic + Gemini, Remote Config, App Check, Crashlytics). Ayrı sunucu yok.
 - **State Management:** Cubit (`flutter_bloc`) + freezed state
 - **Routing:** GoRouter + `go_router_builder` (type-safe)
 - **DI:** `get_it` — `DIManager` facade
@@ -26,6 +26,8 @@ lib/
 ├── app.dart                       # MaterialApp.router (tema, router, localization)
 ├── main.dart                      # Bootstrap: Firebase, DI, EasyLocalization, hata handler'ları
 ├── features/
+│   ├── auth/                      # Karşılama, giriş, kayıt, şifre sıfırlama, global AuthCubit
+│   ├── account/                   # Hesap: misafirden hesaba geçiş, çıkış
 │   ├── home/                      # Ana sayfa: günlük hedef, seri, senaryolar
 │   ├── conversation/              # Sesli konuşma ekranı + tur motoru (cubit)
 │   └── session_report/            # Oturum sonu raporu (sheet)

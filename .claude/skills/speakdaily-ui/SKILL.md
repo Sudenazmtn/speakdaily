@@ -81,7 +81,8 @@ Animasyon / scroll / text controller, basılı efekti, klavye-ses modu geçişi.
 | `GlassCard` | Bulanık, yarı saydam kart |
 | `FadeSlideIn` | Gecikmeli süzülerek giriş |
 | `GoalRing` | Dolan, parlayan dairesel ilerleme |
-| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`) |
+| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`); `variant: AppButtonVariant.secondary` cam görünümlü, parlamasız ikincil buton |
+| `AccountAvatar` | Kullanıcı baş harfi ya da misafir ikonu (ana sayfa, hesap ekranı) |
 | `AppIconButton` | Yuvarlak cam ikon butonu (`highlighted`) |
 | `AppChip` | Küçük etiket (seviye, süre) |
 | `ScenarioIcon` | Senaryo ikonu (Hero etiketiyle) |
@@ -180,6 +181,8 @@ context.push('/conversation/cafe');
 ```
 
 Sheet'i kapatan `context.pop()` serbesttir.
+
+**Oturuma göre yönlendirme:** `AppRouter` her oturum değişiminde (`refreshListenable`) `AuthRedirect.resolve`'u çağırır. Oturum yoksa korunan sayfalar karşılamaya (`WelcomeRoute`), misafir karşılamadan ana sayfaya, hesap sahibi auth sayfalarından ana sayfaya gider; misafir giriş / kayıt sayfalarını açabilir (hesaba geçiş). Yeni bir auth sayfası eklenince `AuthRedirect` ve testi (`test/product/auth_redirect_test.dart`) birlikte güncellenir.
 
 ---
 

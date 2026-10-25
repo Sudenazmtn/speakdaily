@@ -38,7 +38,7 @@ Bu dosya her işte geçerli çekirdek kuralları içerir. Yaptığın işe göre
    ```
 
    Üçü de temiz olmadan iş bitmiş sayılmaz. Kural kırıldıysa önce kodu düzelt; istisna gerekiyorsa `speakdaily-rules-ci`.
-6. **Raporla:** ne değişti, hangi komutlar geçti, neyi **doğrulamadın** (ör. gerçek cihazda mikrofon, gerçek Gemini) ve elle denenmesi gereken akışlar (ana sayfa → senaryo → sesli tur → yazılı tur → bitir → rapor; demo modu + Firebase'li mod).
+6. **Raporla:** ne değişti, hangi komutlar geçti, neyi **doğrulamadın** (ör. gerçek cihazda mikrofon, gerçek Gemini, Google girişi) ve elle denenmesi gereken akışlar (karşılama → misafir / giriş / kayıt; ana sayfa → senaryo → sesli tur → yazılı tur → bitir → rapor; hesap → misafirden hesaba geçiş → çıkış; demo modu + Firebase'li mod).
 
 Görev bir API'yi, token'ı ya da dosyayı yeniden adlandırıyor veya siliyorsa skill'lerdeki atıfları da güncelle: `skill-drift` kuralı skill ve README'de anılan `App*.üye`, `DIManager.*`, `LocaleKeys.*` atıflarının ve `lib/…` yollarının gerçekten var olduğunu denetler.
 
@@ -50,7 +50,7 @@ Görev bir API'yi, token'ı ya da dosyayı yeniden adlandırıyor veya siliyorsa
 |------|-------|
 | Proje | SpeakDaily — AI destekli sesli İngilizce konuşma pratiği |
 | Platform | Flutter (iOS, Android, web) |
-| Backend | Firebase: Firestore, Auth (anonim), AI Logic (Gemini Developer API), Remote Config, App Check, Crashlytics |
+| Backend | Firebase: Firestore, Auth (e-posta, Google, misafir = anonim), AI Logic (Gemini Developer API), Remote Config, App Check, Crashlytics |
 | State Management | Cubit (`flutter_bloc`) + freezed state |
 | DI | `get_it` — `DIManager` facade |
 | Routing | GoRouter + `go_router_builder` (type-safe) |
@@ -71,6 +71,8 @@ lib/
 ├── app.dart                       # MaterialApp.router
 ├── main.dart                      # runZonedGuarded + bootstrap + global error handler'lar
 ├── features/
+│   ├── auth/                      # Karşılama, giriş, kayıt, şifre sıfırlama + global AuthCubit
+│   ├── account/                   # Hesap ekranı (misafir → hesap, çıkış)
 │   ├── home/
 │   ├── conversation/
 │   └── session_report/
@@ -83,7 +85,7 @@ lib/
     │   ├── feedback/              # AppSnackBar, AppLoadingIndicator
     │   ├── progress/              # GoalRing
     │   ├── sheet/                 # AppSheet
-    │   └── widgets/               # ErrorRetry, ScenarioIcon, AppChip
+    │   └── widgets/               # ErrorRetry, ScenarioIcon, AppChip, AccountAvatar
     ├── init/
     │   ├── bootstrap/             # AppBootstrapper
     │   ├── config/                # AppEnvironment (dart-define), AppRuntime (demo / canlı)
@@ -91,10 +93,10 @@ lib/
     │   ├── di/                    # DIManager (get_it)
     │   ├── firebase/              # FirebaseInitializer (Firebase + App Check)
     │   ├── localization/          # LocalizationManager + locale_keys.g.dart
-    │   ├── router/                # AppRouter, app_routes.dart (+ .g.dart), AppPage
+    │   ├── router/                # AppRouter, app_routes.dart (+ .g.dart), AppPage, AuthRedirect
     │   └── theme/                 # AppTheme, AppTextTheme
     ├── models/                    # freezed modeller
-    ├── services/                  # ai/, speech/, session/, progress/, auth, remote config
+    ├── services/                  # ai/, auth/, speech/, session/, progress/, remote config
     └── utils/
         ├── constants/             # Design token'ları + AppConstants (§ 8)
         ├── converters/            # FirebaseModelHelper
@@ -102,7 +104,8 @@ lib/
         ├── error/                 # ErrorReporter, ErrorMessageMapper, ConversationException
         ├── extensions/            # color_ext, context_ext
         ├── formatters/            # DayKey
-        └── helpers/               # appMessengerKey, StreakCalculator
+        ├── helpers/               # appMessengerKey, StreakCalculator
+        └── validators/            # AuthValidators
 
 tools/rules/                       # Kural denetleyicisi (§ 17.1)
 test/                              # Birim ve cubit testleri (§ 18)

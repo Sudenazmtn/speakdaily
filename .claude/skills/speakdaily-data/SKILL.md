@@ -32,6 +32,7 @@ Uygulama açılışta `AppBootstrapper.prepare()` ile bir `AppRuntime` üretir (
 
 | Arayüz | Canlı | Demo |
 |---|---|---|
+| `AuthService` | `FirebaseAuthService` (e-posta, Google, anonim + hesap bağlama) | `LocalAuthService` (bellekte hesaplar) |
 | `ConversationAiService` (factory) | `GeminiConversationAiService` | `DemoConversationAiService` |
 | `SessionService` | `FirestoreSessionService` | `LocalSessionService` |
 | `ProgressService` | `FirestoreProgressService` | `LocalProgressService` |
@@ -46,7 +47,15 @@ Feature kodu hangi uygulamanın çalıştığını bilmez; yalnızca arayüzü k
 3. `service_registration.dart`'ta moda göre `registerLazySingleton<XService>(...)`.
 4. `DIManager`'a getter: `static XService get xService => getIt<XService>();`.
 
-Yalnızca tek uygulaması olan servisler (`AuthService`, `RemoteConfigService`) arayüzsüz `final class` olabilir.
+Yalnızca tek uygulaması olan servisler (`RemoteConfigService`) arayüzsüz `final class` olabilir.
+
+### 11.4 Kimlik Doğrulama
+
+- `AuthService` (`lib/product/services/auth/auth_service.dart`) kullanıcıyı `AppUserModel` olarak verir; Firebase `User` tipi servis dışına çıkmaz.
+- Anonim kullanıcı kayıt olunca `linkWithCredential`, Google'da `linkWithCredential` / web'de `linkWithPopup` kullanılır; `uid` değişmez, Firestore yolu (`users/{uid}`) aynı kalır. Google hesabı zaten varsa (`credential-already-in-use`) o hesaba giriş yapılır.
+- Google: mobilde `google_sign_in` (`GoogleSignIn.instance.initialize` + `authenticate`, Android istemci kimliği `google-services.json`'daki `default_web_client_id`'den), web'de Firebase popup. İptal `AuthException(AuthError.cancelled)` olarak fırlatılır.
+- Kayıt sonrası görünen ad güncellenir ve doğrulama e-postası gönderilir.
+- Auth hataları `ErrorMessageMapper` içinde Firebase kodlarından (`invalid-credential`, `email-already-in-use`, `weak-password`…) ve `AuthError`'dan çevrilir.
 
 ---
 

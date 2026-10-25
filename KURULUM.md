@@ -42,7 +42,15 @@ firebase deploy --only remoteconfig         # remoteconfig.template.json
 ## 3. Console'da yapılacaklar
 
 1. **AI Logic** → *Get started* → **Gemini Developer API** sağlayıcısını seç ve etkinleştir (Spark planında çalışır). Ardından *Settings* → kullanıcı başına istek sınırını düşük tut.
-2. **Authentication** → *Get started* → *Sign-in method* → **Anonymous** → etkinleştir.
+2. **Authentication** → *Sign-in method* sekmesinde üç sağlayıcıyı etkinleştir:
+   - **Anonymous**: "Hemen başla" (misafir) için.
+   - **Email/Password**: e-posta ile kayıt ve giriş için. "Email link" kapalı kalabilir.
+   - **Google**: proje destek e-postasını seç ve kaydet. Ardından Android yapılandırmasını tazele (Google istemci kimliği `google-services.json`'a girsin):
+     ```bash
+     dart pub global run flutterfire_cli:flutterfire configure --project=speakdaily-1ab3 --platforms=android,ios,web --android-package-name=com.speakdaily.speakdaily --ios-bundle-id=com.speakdaily.speakdaily --yes
+     ```
+   - *Settings → Authorized domains*: `localhost` varsayılan olarak ekli; yayına çıkınca kendi alan adını ekle.
+   - iOS'ta Google girişi: istemci kimliği `firebase_options.dart`'taki `iosClientId`'den okunur; ters çevrilmiş hali (`com.googleusercontent.apps.…`) `ios/Runner/Info.plist` içinde URL scheme olarak ekli. iOS istemcisi değişirse ikisini birlikte güncelle.
 3. **App Check** — 2 Kasım 2026'dan itibaren AI Logic için zorunlu:
    - *Apps* sekmesinde her uygulamayı kaydet:
      - Android → **Play Integrity**
