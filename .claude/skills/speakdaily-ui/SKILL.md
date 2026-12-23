@@ -121,7 +121,11 @@ Bir widget 2+ feature'da kullanılıyorsa buraya taşınır ve tablo güncelleni
 | `AppIcons` | Tüm ikonlar (`Icons.*` doğrudan kullanılmaz) |
 | `AppMaxLines` | Satır sınırı (`maxLines: AppMaxLines.single`) — dar alanlarda metin taşmasın diye |
 | `AppOrbSpecs`, `AppWaveSpecs`, `AppAuroraSpecs`, `AppRippleSpecs`, `AppBrandSpecs` | Çizim ve animasyon katsayıları (yumuşatma, genlik, faz) |
+| `AppCurves` | Animasyon eğrileri |
+| `AppKeys`, `AppSymbols`, `AppAssets` | Widget anahtarları / Hero etiketleri, metin sembolleri, dosya yolları |
 | `AppConstants` | Paylaşılan iş kuralları |
+| `AppAiConstants`, `AppSpeechConstants` | Model ve ses varsayılanları (`speakdaily-ai-voice`) |
+| `AppAuthCodes`, `AppLogTags`, `AppPatterns` | Sağlayıcı kodları, hata etiketleri, regex'ler |
 
 ### 8.1 AppSizes
 Boşluk ölçeği (4'lük ızgara): `zero 0 · xxxs 2 · xxs 4 · xs 8 · s 12 · m 16 · l 20 · xl 24 · xxl 28 · xxxl 32`.
@@ -143,6 +147,12 @@ Yeni kombinasyon sabiti eklenmez; `+` kullanılır.
 - `BorderRadius.circular` yerine `AppRadius.*`; özel şekiller (`bubbleUser`, `bubbleAssistant`, `sheetTop`) `AppRadius`'ta.
 - `SizedBox(height: AppSizes.m)` ya da tercihen `Column(spacing: AppSizes.m)`.
 - Renk literal (`Color(0x…)`) yasak; opaklık `AppColors.violet.o30` gibi `color_ext` ile. Painter'da hesaplanan opaklık spec sabitleriyle hesaplanır (`withValues(alpha: AppOrbSpecs.haloBaseAlpha + energy * ...)`).
+
+### 8.4 Sabit Nerede Durur?
+- `features/`, `components/` ve `services/` içinde `static const` yazılmaz (kural: `local-constant`); sabit `utils/constants/` altındaki **konu dosyasına** gider. `AppConstants` çöp kutusu değildir: yalnızca ürün kuralları.
+- İstisna: route `path`'leri kendi route sınıfında, prompt metinleri `conversation_prompts.dart`'ta.
+- Senaryo kimlikleri `ScenarioIds`, demo verisi `DemoContent` (`lib/product/init/data/`).
+- Sıralı giriş gecikmesi adım sabitiyle değil bölüm enum'uyla verilir (`HomeSection.goal.delay`).
 
 ---
 

@@ -147,6 +147,38 @@ final List<LineRule> lineRules = [
     section: '§ 9A',
     allowedPaths: ['lib/product/utils/launchers/'],
   ),
+  LineRule(
+    id: 'local-constant',
+    pattern: RegExp(r'^\s*static const\b(?! String path\b)'),
+    message: 'Sabiti utils/constants/ altındaki konu dosyasına taşıyın.',
+    section: '§ 8.4',
+    onlyPaths: ['lib/features/', _components, _services],
+    allowedPaths: ['lib/product/services/ai/conversation_prompts.dart'],
+  ),
+  LineRule(
+    id: 'curve-literal',
+    pattern: RegExp(r'(?<!App)\bCurves\.'),
+    message: 'Animasyon eğrisi için AppCurves kullanın.',
+    section: '§ 8.4',
+    allowedPaths: [_constants],
+  ),
+  LineRule(
+    id: 'log-tag-literal',
+    pattern: RegExp(r"""\breason:\s*['"]"""),
+    message: 'Hata etiketi için AppLogTags kullanın.',
+    section: '§ 13.2',
+  ),
+  // ── § 4.3 Ekran dosyasında mantık olmaz
+  LineRule(
+    id: 'view-logic',
+    pattern: RegExp(
+      r'\)\s*async\b|\bTextEditingController\(|\bGlobalKey<|'
+      r'\bsetState\(|\bDIManager\.',
+    ),
+    message: 'Mantığı cubit, mixin/ ya da widget/ dosyasına taşıyın.',
+    section: '§ 4.3.2',
+    onlyPaths: ['/view/'],
+  ),
   // ── § 5 Widget kuralları
   LineRule(
     id: 'build-method',

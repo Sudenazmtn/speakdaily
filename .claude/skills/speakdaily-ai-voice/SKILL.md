@@ -17,8 +17,8 @@ Bu skill `speakdaily-flutter` çekirdeğinin parçasıdır; çekirdek kurallar h
 - **İkisi asla aynı anda çalışmaz:** `listen` seslendirmeyi durdurur, `speak` dinlemeyi durdurur. Böylece uygulama kendi sesini duymaz.
 - `speak` seslendirme bitene kadar bekler; tur motoru buna dayanır.
 - **Gemini sesi (canlı mod):** AI cevapları önce `VoiceService` (`lib/product/services/ai/voice_service.dart`, uygulaması `gemini_voice_service.dart`) ile Gemini TTS modelinden parça parça (`generateContentStream`) alınır ve `PcmAudioPlayer` (`lib/product/services/speech/pcm_audio_player.dart`, `flutter_soloud`) ile 24 kHz mono PCM olarak çalınır. Okuma tarzı `ConversationPrompts.speech`'tedir. Ses çalmaya başlamadan hata olursa (kota, ağ, çalıcı hatası, `AppDurations.voiceChunkTimeout` boyunca parça gelmemesi) hata raporlanır ve **cihaz sesine düşülür**; ses başladıktan sonraki hatada cümle baştan okunmaz. Çalıcı `VoicePlayer` arayüzündedir, testte sahtesi verilir. `stopSpeaking` / `listen` her iki sesi de durdurur. Demo modunda ve Remote Config'te model `device` ise yalnızca cihaz sesi kullanılır. Web'de `web/index.html` `init_soloud.js`'i yükler.
-- Konuşma tanıma dili `AppConstants.speechLocaleId` (`en_US`, alt çizgili), seslendirme dili `AppConstants.ttsLanguage` (`en-US`).
-- **Cihaz sesi (yedek):** cihaz dili Türkçe olsa bile seslendirme her zaman en kaliteli İngilizce sesle yapılır. `VoiceSelector` (`lib/product/services/speech/voice_selector.dart`) önce `en-US`, sonra diğer `en-*` sesleri değerlendirir, adında `AppConstants.ttsPreferredVoiceHints` geçenleri (natural, neural, online, network, google…) ve iOS'ta `enhanced` kaliteyi öne alır; Türkçe sese asla düşmez. Web'de ses listesi geç yüklendiği için `AppConstants.ttsVoiceLoadAttempts` kez denenir. Seçim başarısızsa hata raporlanır, varsayılan sesle devam edilir; konuşma tanıma etkilenmez.
+- Konuşma tanıma dili `AppSpeechConstants.speechLocaleId` (`en_US`, alt çizgili), seslendirme dili `AppSpeechConstants.ttsLanguage` (`en-US`).
+- **Cihaz sesi (yedek):** cihaz dili Türkçe olsa bile seslendirme her zaman en kaliteli İngilizce sesle yapılır. `VoiceSelector` (`lib/product/services/speech/voice_selector.dart`) önce `en-US`, sonra diğer `en-*` sesleri değerlendirir, adında `AppSpeechConstants.ttsPreferredVoiceHints` geçenleri (natural, neural, online, network, google…) ve iOS'ta `enhanced` kaliteyi öne alır; Türkçe sese asla düşmez. Web'de ses listesi geç yüklendiği için `AppSpeechConstants.ttsVoiceLoadAttempts` kez denenir. Seçim başarısızsa hata raporlanır, varsayılan sesle devam edilir; konuşma tanıma etkilenmez.
 - Mikrofon seviyesi platforma göre farklı aralıktadır; `SoundLevelNormalizer` gözlenen en düşük / yüksek değere göre 0..1'e çevirir. Sonuç `ValueListenable<double> soundLevel` olarak verilir ve **state'e yazılmaz** (§ 4.3.1).
 - Dinleme sessizlikte (`AppDurations.speechPause`) ya da süre dolunca (`AppDurations.speechListenLimit`) kendiliğinden biter; kesin sonuç gelmeden biterse `onDone` çağrılır ve cubit ara metni gönderir ya da sırayı kullanıcıya geri verir.
 - Konuşma tanıma yoksa (emülatör, desteklenmeyen tarayıcı) uygulama klavyeyle devam eder; `ConversationError.speechUnavailable` gösterilir.
@@ -28,7 +28,7 @@ Bu skill `speakdaily-flutter` çekirdeğinin parçasıdır; çekirdek kurallar h
 
 - Model yalnızca `lib/product/services/ai/` altında kurulur (kural: `generative-model-outside-ai`). Arayüz `ConversationAiService`; her oturum `DIManager.createConversationAi()` ile **yeni** bir örnek alır (sohbet bağlamı oturuma özeldir).
 - İki model örneği vardır:
-  - **Sohbet partneri:** `systemInstruction` = `ConversationPrompts.partnerRules`, sıcaklık `AppConstants.partnerTemperature`, düşünme seviyesi Remote Config'ten (varsayılan `low`). Her tur sesli beklendiği için düşünme kısılır.
+  - **Sohbet partneri:** `systemInstruction` = `ConversationPrompts.partnerRules`, sıcaklık `AppAiConstants.partnerTemperature`, düşünme seviyesi Remote Config'ten (varsayılan `low`). Her tur sesli beklendiği için düşünme kısılır.
   - **Rapor koçu:** `systemInstruction` = `ConversationPrompts.coachRules`, `responseMimeType: 'application/json'` + `responseSchema: ConversationPrompts.feedbackSchema`. Düşünme modelin varsayılanında kalır (doğruluk > hız). JSON'u regex ile temizlemek **yasak**; şema zorunlu.
 - **Açılış:** senaryo tarifi gizli bir kullanıcı mesajı olarak gönderilir (`ConversationPrompts.opening`), dönen cevap AI'ın ilk cümlesidir ve ekranda gösterilir. Tarif ekranda gösterilmez.
 - **Prompt metinleri İngilizcedir** ve lokalize edilmez; açıklamalar / anlamlar Türkçe istenir (rapor). Prompt'lar yalnızca `lib/product/services/ai/conversation_prompts.dart`'ta durur.
@@ -40,16 +40,16 @@ Bu skill `speakdaily-flutter` çekirdeğinin parçasıdır; çekirdek kurallar h
 
 ## 20.3 Remote Config — Model Ayarları
 
-Model adı koda gömülmez; `RemoteConfigService` (`lib/product/services/remote_config_service.dart`) açılışta önceki indirilen değerleri etkinleştirir, yenilerini arka planda indirir (değişiklik bir sonraki açılışta geçerli olur).
+Model adı koda gömülmez; `RemoteConfigService` (`lib/product/services/config/remote_config_service.dart`) açılışta önceki indirilen değerleri etkinleştirir, yenilerini arka planda indirir (değişiklik bir sonraki açılışta geçerli olur).
 
 | Parametre | Varsayılan | Anlam |
 |---|---|---|
-| `gemini_chat_model` | `AppConstants.defaultChatModel` | Sohbet modeli (hız öncelikli) |
-| `gemini_feedback_model` | `AppConstants.defaultFeedbackModel` | Rapor modeli |
-| `gemini_fallback_model` | `AppConstants.defaultFallbackModel` | Yedek model; ana modellerden **farklı** seçilir, yoksa yedek kalmaz. Ana modelle aynıysa diğer model (rapor / sohbet) yedek olur |
-| `gemini_chat_thinking_level` | `AppConstants.defaultChatThinkingLevel` | `minimal` / `low` / `medium` / `high` / `default` |
-| `gemini_tts_model` | `AppConstants.defaultVoiceModel` | AI cevaplarını seslendiren TTS modeli; `device` = cihaz sesi |
-| `gemini_tts_voice` | `AppConstants.defaultVoiceName` | Gemini ses adı (`Kore`, `Aoede`, `Puck`, `Charon`…) |
+| `gemini_chat_model` | `AppAiConstants.defaultChatModel` | Sohbet modeli (hız öncelikli) |
+| `gemini_feedback_model` | `AppAiConstants.defaultFeedbackModel` | Rapor modeli |
+| `gemini_fallback_model` | `AppAiConstants.defaultFallbackModel` | Yedek model; ana modellerden **farklı** seçilir, yoksa yedek kalmaz. Ana modelle aynıysa diğer model (rapor / sohbet) yedek olur |
+| `gemini_chat_thinking_level` | `AppAiConstants.defaultChatThinkingLevel` | `minimal` / `low` / `medium` / `high` / `default` |
+| `gemini_tts_model` | `AppAiConstants.defaultVoiceModel` | AI cevaplarını seslendiren TTS modeli; `device` = cihaz sesi |
+| `gemini_tts_voice` | `AppAiConstants.defaultVoiceName` | Gemini ses adı (`Kore`, `Aoede`, `Puck`, `Charon`…) |
 
 - Parametre adları `RemoteConfigKey` enum'unda; değerler `ModelSettingsModel`'e çevrilir. Tanınmayan düşünme seviyesi `null` (modelin varsayılanı) olur.
 - Sunucu tarafı şablon kod olarak `remoteconfig.template.json`'dadır ve `firebase deploy --only remoteconfig` ile yayınlanır. Yeni parametre eklenince **üç yer** birlikte güncellenir: `RemoteConfigKey`, şablon dosyası, bu tablo.
@@ -91,6 +91,7 @@ Kurallar:
 - **Başarısız tur silinmez:** kullanıcının turu listede kalır, metin `pendingRetryText`'te tutulur; `retry()` yeniden konuşturmadan aynı metni gönderir.
 - Kullanıcı metni `AppConstants.maxUserTextLength` ile kırpılır; tur sayısı `AppConstants.maxUserTurnsPerSession`'a ulaşınca oturum otomatik biter.
 - Kayıt işleri cubit'ten ayrı `ConversationRecorder`'dadır (`lib/features/conversation/cubit/conversation_recorder.dart`). Oturumun açılması ve turlar Firestore'a **best-effort** yazılır (beklenmez, hata raporlanır, akış durmaz). Oturumun tamamlanması ve ilerleme kaydı (`complete`) ise `await` edilir; kayıt başarısızsa rapor yine gösterilir, `saveStatus` başarısız olur ve `AppSnackBar.error` ile bildirilir.
+- Ses işleri `ConversationVoice`'tadır (`lib/features/conversation/cubit/conversation_voice.dart`): hazırlama, seslendirme ve susturma best-effort'tur (hata raporlanır, tur sürer); dinleme hataları cubit'e gider.
 - Konuşma başladıktan sonra geri çıkmak onay ister (`LeaveSessionSheet`: bitir ve raporu gör / kaydetmeden çık / devam et); `PopScope` sistem geri tuşunu da kapsar. Rapor hazır olunca açık onay sheet'i kapatılır.
 - Kullanıcı hiç konuşmadan bitirirse rapor istenmez, ekran `pop(false)` ile kapanır.
 
@@ -116,7 +117,7 @@ Kurallar:
 
 ### T3. Model değiştirmek
 1. Önce Firebase Console → Remote Config'te `gemini_chat_model` / `gemini_feedback_model` değerini değiştir (sürüm gerekmez).
-2. Kalıcı değişiklikse `AppConstants.defaultChatModel` / `AppConstants.defaultFeedbackModel`'i güncelle ve bu skill'deki tabloyu kontrol et.
+2. Kalıcı değişiklikse `AppAiConstants.defaultChatModel` / `AppAiConstants.defaultFeedbackModel`'i güncelle ve bu skill'deki tabloyu kontrol et.
 
 ### T4. Yeni ses davranışı
 1. Önce `SpeechService` arayüzüne ekle, `DeviceSpeechService`'te uygula, testlerdeki sahte servise ekle.

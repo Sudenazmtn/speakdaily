@@ -131,14 +131,14 @@ Senaryolar `ScenarioCatalog`'dadır (`lib/product/init/data/scenario_catalog.dar
 | Katman | Dosya | Görev |
 |--------|-------|-------|
 | **Yakalama** | Cubit `try/catch` | Her async metot `on Object catch (e, st)` |
-| **Raporlama** | `lib/product/utils/error/error_reporter.dart` | `DIManager.errorReporter.recordError(e, st, reason: 'Conversation.sendTurn')` |
+| **Raporlama** | `lib/product/utils/error/error_reporter.dart` | `DIManager.errorReporter.recordError(e, st, reason: AppLogTags.conversationSendTurn)` |
 | **Gösterim** | `lib/product/utils/error/error_message_mapper.dart` | `ErrorMessageMapper.fromException(e)` → `LocaleKeys.errors_*` |
 
 ### 13.2 ErrorReporter
 
 - Mobilde `CrashlyticsErrorReporter` (debug'da toplama kapalı, konsola yazar), web ve demo modunda `ConsoleErrorReporter`.
 - `main.dart` global handler'ları (`FlutterError.onError`, `PlatformDispatcher.instance.onError`, `runZonedGuarded`) reporter'a bağlıdır.
-- `reason` formatı: `'<Feature>.<metot>'`. Metotlar `void` döner; `await` yazılmaz.
+- `reason` her zaman `AppLogTags`'ten gelir (kural: `log-tag-literal`); değer formatı `'<Feature>.<metot>'`. Metotlar `void` döner; `await` yazılmaz.
 
 ### 13.3 ErrorMessageMapper
 

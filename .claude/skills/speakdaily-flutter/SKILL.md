@@ -80,32 +80,34 @@ lib/
 └── product/
     ├── components/                # Ortak UI katmanı (§ 9A)
     │   ├── animation/             # FadeSlideIn
+    │   ├── avatar/                # AccountAvatar, AssistantAvatar
     │   ├── background/            # AuroraBackground
     │   ├── brand/                 # BrandMark
     │   ├── button/                # AppButton, AppIconButton
     │   ├── card/                  # GlassCard
-    │   ├── chat/                  # ChatBubble, AssistantAvatar
-    │   ├── feedback/              # AppSnackBar, AppLoadingIndicator
+    │   ├── chat/                  # ChatBubble
+    │   ├── chip/                  # AppChip
+    │   ├── feedback/              # AppSnackBar, AppLoadingIndicator, ErrorRetry
+    │   ├── icon/                  # ScenarioIcon
     │   ├── progress/              # GoalRing
-    │   ├── sheet/                 # AppSheet
-    │   └── widgets/               # ErrorRetry, ScenarioIcon, AppChip, AccountAvatar
+    │   └── sheet/                 # AppSheet
     ├── init/
     │   ├── bootstrap/             # AppBootstrapper
     │   ├── config/                # AppEnvironment (dart-define), AppRuntime (demo / canlı)
-    │   ├── data/                  # ScenarioCatalog
+    │   ├── data/                  # ScenarioCatalog, ScenarioIds, DemoContent
     │   ├── di/                    # DIManager (get_it)
     │   ├── firebase/              # FirebaseInitializer (Firebase + App Check)
     │   ├── localization/          # LocalizationManager + locale_keys.g.dart
     │   ├── router/                # AppRouter, app_routes.dart (+ .g.dart), AppPage, AuthRedirect
     │   └── theme/                 # AppTheme, AppTextTheme
     ├── models/                    # freezed modeller
-    ├── services/                  # ai/, auth/, speech/, session/, progress/, remote config
+    ├── services/                  # ai/, auth/, config/ (Remote Config), progress/, session/, speech/
     └── utils/
         ├── constants/             # Design token'ları + AppConstants (§ 8)
         ├── converters/            # FirebaseModelHelper
         ├── enums/                 # ViewStatus, ConversationPhase, Collections…
         ├── error/                 # ErrorReporter, ErrorMessageMapper, ConversationException
-        ├── extensions/            # color_ext, context_ext
+        ├── extensions/            # color_ext, context_ext, string_ext
         ├── formatters/            # DayKey
         ├── helpers/               # appMessengerKey, StreakCalculator
         └── validators/            # AuthValidators
@@ -126,7 +128,7 @@ features/<name>/
 ├── view/
 │   └── <name>_view.dart             # Public view = provider kabuğu (§ 4.3.1)
 ├── widget/                           # Dosya başına 1 public widget (§ 5)
-└── mixin/                            # Opsiyonel — yalnızca UI yardımcıları (§ 6)
+└── mixin/                            # Form controller'ları, sayfa / sheet akışı (§ 6)
 ```
 
 Yalnızca gösterim yapan feature'larda (ör. `session_report`) `cubit/` olmayabilir. State, cubit ve view kuralları (§ 4.1–4.4): `speakdaily-state-cubit`.
@@ -216,7 +218,7 @@ Kodda açıklama yorumu (`//`, `///`, `/* */`) **tutulmaz**. Kod kendini anlatı
 **State & mimari** (`speakdaily-state-cubit`, `speakdaily-data`)
 6. State `ViewStatus` + `errorMessage`; `isLoading` bool'u yok. Tur motoru için yalnızca `ConversationPhase` (§ 20.5)
 7. Cubit kapsamı § 4.3'e uygun
-8. Domain state ve servis çağrısı widget / mixin'de değil, Cubit'te
+8. Domain state ve servis çağrısı widget / mixin'de değil, Cubit'te; `view/` dosyasında mantık yok (§ 4.3.2)
 9. `XService()` constructor yok — `DIManager.xService`
 10. Firebase SDK yalnızca `product/services/` (+ `init/firebase/`) altında; servis metotları hata yutmuyor
 
@@ -227,7 +229,7 @@ Kodda açıklama yorumu (`//`, `///`, `/* */`) **tutulmaz**. Kod kendini anlatı
 14. Kullanıcı aksiyonlarına geri bildirim var (`AppSnackBar`, durum etiketi, hata çubuğu)
 
 **Token & metin** (`speakdaily-ui`)
-15. Magic number yok: UI değerleri token, iş kuralları isimli sabit (`AppConstants`)
+15. Magic number yok: UI değerleri token, iş kuralları isimli sabit; feature / component / service içinde `static const` yok (§ 8.4)
 16. `BorderRadius.circular`, `Color(...)`, `TextStyle(...)`, `BoxShadow(...)`, sayısal `SizedBox` / `EdgeInsets` yok
 17. Hardcoded UI metni yok — `LocaleKeys` (TR + EN)
 

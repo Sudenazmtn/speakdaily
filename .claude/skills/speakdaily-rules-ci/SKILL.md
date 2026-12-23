@@ -43,6 +43,9 @@ Tam tarama `tools/rules/baseline.json`'a göre yapılır (ratchet: sayı artamaz
 |---|---|---|
 | `edge-insets-literal`, `border-radius-literal`, `sized-box-literal`, `color-literal` | § 8 | Sayısal `EdgeInsets` / `BorderRadius` / `SizedBox`, renk literal'i |
 | `magic-number` | § 8 | Token / isimli sabit yerine çıplak sayı; UI dosyasında yerel `double` sabit |
+| `local-constant`, `curve-literal` | § 8.4 | Feature / component / service içinde `static const`; `AppCurves` yerine `Curves.*` |
+| `view-logic` | § 4.3.2 | `view/` dosyasında `async` metot, form controller'ı, `GlobalKey`, `setState`, `DIManager` |
+| `log-tag-literal` | § 13.2 | `AppLogTags` yerine düz metin `reason` |
 | `text-style`, `box-shadow`, `snack-bar`, `show-dialog`, `bottom-sheet`, `date-time-picker`, `progress-indicator`, `button-style-from`, `date-format`, `launcher` | § 9A | Ortak UI katmanı dışındaki Flutter API'leri |
 | `build-method`, `non-final-class`, `multiple-public-widgets`, `file-too-long`, `part-directive` | § 4A, § 5 | Widget / dosya yapısı |
 | `equatable-state`, `equatable-model`, `manual-copywith`, `copywith-clear-flag` | § 4.1, § 12.2 | freezed olmayan state / model, elle `copyWith`, `clearX` bayrağı |
