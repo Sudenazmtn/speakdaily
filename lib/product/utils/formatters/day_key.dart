@@ -1,4 +1,5 @@
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_durations.dart';
 
 extension DayKey on DateTime {
   String get dayKey {
@@ -10,5 +11,5 @@ extension DayKey on DateTime {
     return '$year-$month-$day';
   }
 
-  String get previousDayKey => subtract(const Duration(days: 1)).dayKey;
+  String get previousDayKey => subtract(AppDurations.day).dayKey;
 }

@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
 
 part 'model_settings_model.freezed.dart';
 

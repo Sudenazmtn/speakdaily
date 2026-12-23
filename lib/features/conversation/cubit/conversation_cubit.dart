@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_recorder.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
+import 'package:speakdaily/features/conversation/cubit/conversation_voice.dart';
 import 'package:speakdaily/product/init/data/scenario_catalog.dart';
 import 'package:speakdaily/product/init/di/di_manager.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
-import 'package:speakdaily/product/services/speech/speech_service.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/conversation_phase.dart';
@@ -14,20 +14,20 @@ import 'package:speakdaily/product/utils/enums/turn_role.dart';
 import 'package:speakdaily/product/utils/enums/view_status.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 import 'package:speakdaily/product/utils/error/error_message_mapper.dart';
+import 'package:speakdaily/product/utils/extensions/string_ext.dart';
 
 final class ConversationCubit extends Cubit<ConversationState> {
   new(this._scenarioId)
     : _ai = DIManager.createConversationAi(),
-      _speech = DIManager.speechService,
       super(const ConversationState());
 
   final String _scenarioId;
   final ConversationAiService _ai;
-  final SpeechService _speech;
   final ConversationRecorder _recorder = ConversationRecorder();
+  final ConversationVoice _voice = ConversationVoice();
   bool _resultSubmitted = false;
 
-  ValueListenable<double> get soundLevel => _speech.soundLevel;
+  ValueListenable<double> get soundLevel => _voice.soundLevel;
 
   Future<void> start() async {
     final scenario = ScenarioCatalog.byId(_scenarioId);
@@ -45,7 +45,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
         errorMessage: null,
       ),
     );
-    await _initializeSpeech();
+    await _voice.prepare();
     _recorder.open(scenario);
     try {
       final opener = await _ai.startScenario(scenario);
@@ -63,9 +63,9 @@ final class ConversationCubit extends Cubit<ConversationState> {
         case ConversationPhase.idle:
           await _startListening();
         case ConversationPhase.listening:
-          await _speech.stopListening();
+          await _voice.stopListening();
         case ConversationPhase.speaking:
-          await _speech.stopSpeaking();
+          await _voice.interrupt();
           if (!isClosed) emit(state.copyWith(phase: ConversationPhase.idle));
         case ConversationPhase.thinking:
           return;
@@ -101,7 +101,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
 
   Future<void> finish() async {
     if (state.reportStatus.isLoading || state.reportStatus.isSuccess) return;
-    await _stopVoice();
+    await _voice.silence();
     if (state.userTurnCount == 0) {
       emit(state.copyWith(reportStatus: ViewStatus.success, feedback: null));
       return;
@@ -131,18 +131,6 @@ final class ConversationCubit extends Cubit<ConversationState> {
     await _saveCompletion();
   }
 
-  Future<void> _initializeSpeech() async {
-    try {
-      await _speech.initialize();
-    } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(
-        e,
-        st,
-        reason: AppLogTags.conversationSpeech,
-      );
-    }
-  }
-
   Future<void> _startListening() async {
     _resultSubmitted = false;
     emit(
@@ -152,7 +140,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
         errorMessage: null,
       ),
     );
-    await _speech.listen(
+    await _voice.listen(
       onResult: _onSpeechResult,
       onDone: _onSpeechDone,
       onError: _onSpeechError,
@@ -192,15 +180,9 @@ final class ConversationCubit extends Cubit<ConversationState> {
       await finish();
       return;
     }
-    await _stopVoice();
-    final clipped = text.length > AppConstants.maxUserTextLength
-        ? text.substring(0, AppConstants.maxUserTextLength)
-        : text;
-    final turn = ChatTurnModel(
-      role: TurnRole.user,
-      text: clipped,
-      createdAt: DateTime.now(),
-    );
+    await _voice.silence();
+    final clipped = text.clip(AppConstants.maxUserTextLength);
+    final turn = ChatTurnModel.now(TurnRole.user, clipped);
     emit(
       state.copyWith(
         turns: [...state.turns, turn],
@@ -225,11 +207,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
   }
 
   Future<void> _receiveReply(String reply) async {
-    final turn = ChatTurnModel(
-      role: TurnRole.assistant,
-      text: reply,
-      createdAt: DateTime.now(),
-    );
+    final turn = ChatTurnModel.now(TurnRole.assistant, reply);
     emit(
       state.copyWith(
         turns: [...state.turns, turn],
@@ -237,15 +215,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
       ),
     );
     _recorder.addTurn(turn);
-    try {
-      await _speech.speak(reply);
-    } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(
-        e,
-        st,
-        reason: AppLogTags.conversationSpeak,
-      );
-    }
+    await _voice.say(reply);
     if (isClosed || !state.phase.isSpeaking) return;
     emit(state.copyWith(phase: ConversationPhase.idle));
   }
@@ -266,18 +236,6 @@ final class ConversationCubit extends Cubit<ConversationState> {
       );
       if (isClosed) return;
       emit(state.copyWith(saveStatus: ViewStatus.failure));
-    }
-  }
-
-  Future<void> _stopVoice() async {
-    try {
-      await _speech.stopAll();
-    } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(
-        e,
-        st,
-        reason: AppLogTags.conversationStop,
-      );
     }
   }
 
@@ -315,7 +273,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
 
   @override
   Future<void> close() async {
-    await _stopVoice();
+    await _voice.silence();
     await super.close();
   }
 }

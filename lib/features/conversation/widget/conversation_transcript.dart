@@ -24,15 +24,13 @@ final class ConversationTranscript extends StatefulWidget {
 final class _ConversationTranscriptState extends State<ConversationTranscript> {
   final ScrollController _scroll = ScrollController();
 
-  int get _itemCount =>
-      widget.turns.length + (widget.partialTranscript.isEmpty ? 0 : 1);
+  int _countOf(ConversationTranscript transcript) =>
+      transcript.turns.length + (transcript.partialTranscript.isEmpty ? 0 : 1);
 
   @override
   void didUpdateWidget(ConversationTranscript oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final oldCount =
-        oldWidget.turns.length + (oldWidget.partialTranscript.isEmpty ? 0 : 1);
-    if (oldCount != _itemCount) {
+    if (_countOf(oldWidget) != _countOf(widget)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
     }
   }
@@ -67,7 +65,7 @@ final class _ConversationTranscriptState extends State<ConversationTranscript> {
       child: ListView.builder(
         controller: _scroll,
         padding: AppPaddings.horizontalM + AppPaddings.topM,
-        itemCount: _itemCount,
+        itemCount: _countOf(widget),
         itemBuilder: (context, index) {
           if (index == widget.turns.length) {
             return ChatBubble(

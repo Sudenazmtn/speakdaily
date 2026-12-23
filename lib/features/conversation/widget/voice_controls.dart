@@ -20,12 +20,6 @@ final class VoiceControls extends StatelessWidget {
   final bool canFinish;
   final VoidCallback onKeyboard;
 
-  String get _micLabelKey => switch (visual) {
-    ConversationVisual.listening => LocaleKeys.conversation_micStop,
-    ConversationVisual.speaking => LocaleKeys.conversation_micInterrupt,
-    _ => LocaleKeys.conversation_micStart,
-  };
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ConversationCubit>();
@@ -40,7 +34,7 @@ final class VoiceControls extends StatelessWidget {
         GlowMicButton(
           visual: visual,
           soundLevel: cubit.soundLevel,
-          semanticLabel: _micLabelKey.tr(),
+          semanticLabel: visual.micLabelKey.tr(),
           onPressed: cubit.onMicPressed,
         ),
         AppIconButton(

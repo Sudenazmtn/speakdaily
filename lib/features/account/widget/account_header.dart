@@ -17,7 +17,7 @@ final class AccountHeader extends StatelessWidget {
     final isGuest = user?.isGuest ?? true;
     final name = isGuest
         ? LocaleKeys.account_guestName.tr()
-        : user?.displayName ?? user?.email ?? '';
+        : user?.contactName ?? '';
     final subtitle = isGuest
         ? LocaleKeys.account_guestSubtitle.tr()
         : user?.email ?? '';

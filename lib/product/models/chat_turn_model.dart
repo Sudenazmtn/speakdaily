@@ -19,6 +19,9 @@ abstract class ChatTurnModel with _$ChatTurnModel {
 
   const new _();
 
+  factory now(TurnRole role, String text) =>
+      ChatTurnModel(role: role, text: text, createdAt: DateTime.now());
+
   factory fromJson(Map<String, dynamic> json) => _$ChatTurnModelFromJson(json);
 
   bool get isUser => role.isUser;

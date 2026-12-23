@@ -20,7 +20,7 @@ final class AccountAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = user?.isGuest ?? true ? '' : user?.initial ?? '';
+    final initial = user?.initial ?? '';
     return Container(
       width: size,
       height: size,

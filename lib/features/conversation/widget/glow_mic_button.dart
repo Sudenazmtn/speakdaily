@@ -6,7 +6,6 @@ import 'package:speakdaily/product/components/feedback/app_loading_indicator.dar
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_gradients.dart';
-import 'package:speakdaily/product/utils/constants/app_icons.dart';
 import 'package:speakdaily/product/utils/constants/app_keys.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
 import 'package:speakdaily/product/utils/constants/app_ripple_specs.dart';
@@ -71,15 +70,10 @@ final class _GlowMicButtonState extends State<GlowMicButton>
     super.dispose();
   }
 
-  IconData get _icon => switch (widget.visual) {
-    ConversationVisual.listening => AppIcons.stop,
-    ConversationVisual.speaking => AppIcons.interrupt,
-    _ => AppIcons.mic,
-  };
-
   @override
   Widget build(BuildContext context) {
     final busy = widget.visual.isBusy;
+    final icon = widget.visual.micIcon;
     final glowColor = _listening ? AppColors.cyan : AppColors.violet;
     return Semantics(
       button: true,
@@ -139,8 +133,8 @@ final class _GlowMicButtonState extends State<GlowMicButton>
                         color: AppColors.white,
                       )
                     : Icon(
-                        _icon,
-                        key: ValueKey(_icon),
+                        icon,
+                        key: ValueKey(icon),
                         color: AppColors.white,
                         size: AppSizes.xxxl,
                       ),

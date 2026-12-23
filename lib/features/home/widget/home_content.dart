@@ -1,45 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:speakdaily/features/home/cubit/home_cubit.dart';
 import 'package:speakdaily/features/home/cubit/home_state.dart';
+import 'package:speakdaily/features/home/mixin/home_navigation_mixin.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/demo_banner.dart';
 import 'package:speakdaily/features/home/widget/home_header.dart';
+import 'package:speakdaily/features/home/widget/home_section.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
 import 'package:speakdaily/product/components/animation/fade_slide_in.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
-import 'package:speakdaily/product/init/data/scenario_catalog.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
-import 'package:speakdaily/product/init/router/app_routes.dart';
 import 'package:speakdaily/product/models/progress_model.dart';
-import 'package:speakdaily/product/models/scenario_model.dart';
-import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_icons.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 import 'package:speakdaily/product/utils/extensions/context_ext.dart';
 
-final class HomeContent extends StatelessWidget {
+final class HomeContent extends StatelessWidget with HomeNavigationMixin {
   const new({required this.state, super.key});
 
   final HomeState state;
-
-  static const _bannerStep = 1;
-  static const _goalStep = 2;
-  static const _quickStartStep = 3;
-  static const _scenariosStep = 4;
-
-  Future<void> _openScenario(
-    BuildContext context,
-    ScenarioModel scenario,
-  ) async {
-    final cubit = context.read<HomeCubit>();
-    final changed = await ConversationRoute(scenario.id).push<bool>(context);
-    if (changed ?? false) await cubit.load(refresh: true);
-  }
-
-  Duration _stagger(int step) => AppDurations.staggerStep * step;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +32,7 @@ final class HomeContent extends StatelessWidget {
         FadeSlideIn(child: HomeHeader(streakDays: progress.streakDays)),
         if (demoReason != null)
           FadeSlideIn(
-            delay: _stagger(_bannerStep),
+            delay: HomeSection.demoBanner.delay,
             child: Padding(
               padding: AppPaddings.topM,
               child: DemoBanner(reason: demoReason),
@@ -60,34 +40,34 @@ final class HomeContent extends StatelessWidget {
           ),
         const SizedBox(height: AppSizes.xl),
         FadeSlideIn(
-          delay: _stagger(_goalStep),
+          delay: HomeSection.goal.delay,
           child: DailyGoalCard(progress: progress),
         ),
         const SizedBox(height: AppSizes.xl),
         FadeSlideIn(
-          delay: _stagger(_quickStartStep),
+          delay: HomeSection.quickStart.delay,
           child: AppButton(
             label: LocaleKeys.home_quickStart.tr(),
             icon: AppIcons.mic,
-            onPressed: () => _openScenario(context, ScenarioCatalog.all.first),
+            onPressed: () => openScenario(context, state.quickStartScenario),
           ),
         ),
         const SizedBox(height: AppSizes.xxxl),
         FadeSlideIn(
-          delay: _stagger(_scenariosStep),
+          delay: HomeSection.scenarios.delay,
           child: Text(
             LocaleKeys.home_scenarios.tr(),
             style: context.textTheme.titleLarge,
           ),
         ),
-        for (final (index, scenario) in ScenarioCatalog.all.indexed)
+        for (final (index, scenario) in state.scenarios.indexed)
           FadeSlideIn(
-            delay: _stagger(_scenariosStep + index + 1),
+            delay: HomeSection.scenarios.delayOfItem(index),
             child: Padding(
               padding: AppPaddings.topM,
               child: ScenarioCard(
                 scenario: scenario,
-                onTap: () => _openScenario(context, scenario),
+                onTap: () => openScenario(context, scenario),
               ),
             ),
           ),
