@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -22,6 +23,7 @@ import 'package:speakdaily/features/session_report/view/session_report_view.dart
 import 'package:speakdaily/features/splash/view/splash_view.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/components/chat/chat_bubble.dart';
+import 'package:speakdaily/product/components/feedback/error_retry.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
@@ -186,6 +188,39 @@ void main() {
 
     expect(find.byType(LeaveSessionSheet), findsNothing);
     expect(find.byType(ConversationView), findsNothing);
+  });
+
+  testWidgets('a conversation that fails to open can be left', (
+    tester,
+  ) async {
+    await getIt.unregister<ConversationAiService>();
+    getIt.registerFactory<ConversationAiService>(
+      () => FakeConversationAi(startError: TimeoutException('slow')),
+    );
+    await openConversation(tester, withTurn: false);
+    expect(find.byType(ErrorRetry), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+    expect(find.byType(ConversationView), findsNothing);
+    expect(find.byType(DailyGoalCard), findsOneWidget);
+  });
+
+  testWidgets('an unknown scenario opened by link leads back home', (
+    tester,
+  ) async {
+    await pumpScreen(tester, const HomeView());
+    const ConversationRoute(
+      'missing',
+    ).go(tester.element(find.byType(DailyGoalCard)));
+    await tester.pump();
+    await tester.pump(settle);
+    expect(find.byType(ErrorRetry), findsOneWidget);
+    expect(find.byType(DailyGoalCard), findsNothing);
+
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+    expect(find.byType(DailyGoalCard), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('back asks before losing a started conversation', (tester) async {

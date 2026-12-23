@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_cubit.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
+import 'package:speakdaily/features/conversation/mixin/conversation_flow_mixin.dart';
 import 'package:speakdaily/product/components/icon/scenario_icon.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
@@ -12,7 +13,8 @@ import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 import 'package:speakdaily/product/utils/extensions/context_ext.dart';
 
-final class ConversationTopBar extends StatelessWidget {
+final class ConversationTopBar extends StatelessWidget
+    with ConversationFlowMixin {
   const new({required this.state, super.key});
 
   final ConversationState state;
@@ -26,7 +28,8 @@ final class ConversationTopBar extends StatelessWidget {
         spacing: AppSizes.xs,
         children: [
           IconButton(
-            onPressed: () => Navigator.maybePop(context, false),
+            onPressed: () => goBack(context),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             icon: const Icon(AppIcons.back),
           ),
           if (scenario != null) ...[

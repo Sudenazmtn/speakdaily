@@ -9,6 +9,9 @@ import 'package:speakdaily/product/services/speech/speech_service.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
 final class FakeConversationAi implements ConversationAiService {
+  new({this.startError});
+
+  final Exception? startError;
   Exception? sendTurnError;
   final List<String> sentTurns = [];
 
@@ -17,7 +20,11 @@ final class FakeConversationAi implements ConversationAiService {
   static const feedback = SessionFeedbackModel(summary: 'Nice work');
 
   @override
-  Future<String> startScenario(ScenarioModel scenario) async => opener;
+  Future<String> startScenario(ScenarioModel scenario) async {
+    final error = startError;
+    if (error != null) throw error;
+    return opener;
+  }
 
   @override
   Future<String> sendTurn(String userText) async {

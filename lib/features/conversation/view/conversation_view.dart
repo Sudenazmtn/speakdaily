@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_cubit.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
 import 'package:speakdaily/features/conversation/mixin/conversation_flow_mixin.dart';
+import 'package:speakdaily/features/conversation/widget/conversation_failure.dart';
 import 'package:speakdaily/features/conversation/widget/conversation_layout.dart';
 import 'package:speakdaily/features/conversation/widget/conversation_visual.dart';
 import 'package:speakdaily/product/components/background/aurora_background.dart';
 import 'package:speakdaily/product/components/feedback/app_snack_bar.dart';
-import 'package:speakdaily/product/components/feedback/error_retry.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 
 final class ConversationView extends StatelessWidget {
@@ -56,12 +56,7 @@ final class _ConversationBody extends StatelessWidget
               accent: ConversationVisual.of(state).primary,
               child: SafeArea(
                 child: state.status.isFailure
-                    ? ErrorRetry(
-                        message:
-                            state.errorMessage ??
-                            LocaleKeys.errors_unknown.tr(),
-                        onRetry: context.read<ConversationCubit>().retry,
-                      )
+                    ? ConversationFailure(state: state)
                     : ConversationLayout(state: state),
               ),
             ),
