@@ -10,7 +10,7 @@ import 'package:speakdaily/features/conversation/widget/leave_session_sheet.dart
 import 'package:speakdaily/features/session_report/view/session_report_view.dart';
 import 'package:speakdaily/product/components/background/aurora_background.dart';
 import 'package:speakdaily/product/components/feedback/app_snack_bar.dart';
-import 'package:speakdaily/product/components/widgets/error_retry.dart';
+import 'package:speakdaily/product/components/feedback/error_retry.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 
 final class ConversationView extends StatelessWidget {

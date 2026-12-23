@@ -73,5 +73,4 @@ class DefaultFirebaseOptions {
     iosClientId: '176760555889-gf79km0k63p1pnf19ra62lv39srqprre.apps.googleusercontent.com',
     iosBundleId: 'com.speakdaily.speakdaily',
   );
-
 }

@@ -7,6 +7,7 @@ import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_gradients.dart';
 import 'package:speakdaily/product/utils/constants/app_icons.dart';
+import 'package:speakdaily/product/utils/constants/app_keys.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
 import 'package:speakdaily/product/utils/constants/app_ripple_specs.dart';
 import 'package:speakdaily/product/utils/constants/app_shadows.dart';
@@ -134,7 +135,7 @@ final class _GlowMicButtonState extends State<GlowMicButton>
                     ScaleTransition(scale: animation, child: child),
                 child: busy
                     ? const AppLoadingIndicator.inline(
-                        key: ValueKey('busy'),
+                        key: AppKeys.micBusy,
                         color: AppColors.white,
                       )
                     : Icon(

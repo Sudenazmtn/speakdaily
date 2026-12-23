@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 final class AppRatios {
   const new _();
 
@@ -13,6 +15,7 @@ final class AppRatios {
   static const reportSheetInitial = 0.75;
   static const reportSheetMax = 0.95;
   static const goalSweepRotation = 0.25;
+  static const double ringStartAngle = -math.pi / 2;
   static const buttonGlow = 0.7;
   static const pageEnterOffsetY = 0.06;
   static const glowSoft = 0.3;

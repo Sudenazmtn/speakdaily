@@ -7,34 +7,11 @@ import 'package:speakdaily/product/utils/constants/app_google_logo_specs.dart';
 final class GoogleLogoPainter extends CustomPainter {
   const new();
 
-  static const List<(Color, double, double)> _arcs = [
-    (
-      AppColors.googleRed,
-      AppGoogleLogoSpecs.redStart,
-      AppGoogleLogoSpecs.redSweep,
-    ),
-    (
-      AppColors.googleYellow,
-      AppGoogleLogoSpecs.yellowStart,
-      AppGoogleLogoSpecs.yellowSweep,
-    ),
-    (
-      AppColors.googleGreen,
-      AppGoogleLogoSpecs.greenStart,
-      AppGoogleLogoSpecs.greenSweep,
-    ),
-    (
-      AppColors.googleBlue,
-      AppGoogleLogoSpecs.blueStart,
-      AppGoogleLogoSpecs.blueSweep,
-    ),
-  ];
-
   @override
   void paint(Canvas canvas, Size size) {
     final stroke = size.shortestSide * AppGoogleLogoSpecs.strokeRatio;
     final bounds = (Offset.zero & size).deflate(stroke / 2);
-    for (final (color, start, sweep) in _arcs) {
+    for (final (color, start, sweep) in AppGoogleLogoSpecs.arcs) {
       canvas.drawArc(
         bounds,
         _radians(start),

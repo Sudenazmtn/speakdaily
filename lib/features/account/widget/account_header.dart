@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:speakdaily/product/components/widgets/account_avatar.dart';
+import 'package:speakdaily/product/components/avatar/account_avatar.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/models/app_user_model.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';

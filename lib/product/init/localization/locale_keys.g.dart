@@ -19,6 +19,10 @@ abstract class LocaleKeys {
   static const demo_firebaseNotConfigured = 'demo_firebaseNotConfigured';
   static const demo_webAppCheckKeyMissing = 'demo_webAppCheckKeyMissing';
   static const demo_appCheckFailed = 'demo_appCheckFailed';
+  static const demo_reportSummary = 'demo_reportSummary';
+  static const demo_grammarExplanation = 'demo_grammarExplanation';
+  static const demo_wordMeaning = 'demo_wordMeaning';
+  static const demo_practiceTip = 'demo_practiceTip';
   static const scenario_cafeTitle = 'scenario_cafeTitle';
   static const scenario_cafeSubtitle = 'scenario_cafeSubtitle';
   static const scenario_interviewTitle = 'scenario_interviewTitle';

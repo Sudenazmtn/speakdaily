@@ -12,8 +12,6 @@ final class GoalRingPainter extends CustomPainter {
   final double progress;
   final double stroke;
 
-  static const double _start = -math.pi / 2;
-
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
@@ -32,7 +30,9 @@ final class GoalRingPainter extends CustomPainter {
 
     final shader = const SweepGradient(
       colors: AppGradients.goalSweep,
-      transform: GradientRotation(_start - AppRatios.goalSweepRotation),
+      transform: GradientRotation(
+        AppRatios.ringStartAngle - AppRatios.goalSweepRotation,
+      ),
     ).createShader(rect);
     final sweep = 2 * math.pi * progress;
     Paint arcPaint() => Paint()
@@ -44,7 +44,7 @@ final class GoalRingPainter extends CustomPainter {
     canvas
       ..drawArc(
         arcRect,
-        _start,
+        AppRatios.ringStartAngle,
         sweep,
         false,
         arcPaint()
@@ -53,7 +53,7 @@ final class GoalRingPainter extends CustomPainter {
             AppBlurs.ringGlow,
           ),
       )
-      ..drawArc(arcRect, _start, sweep, false, arcPaint());
+      ..drawArc(arcRect, AppRatios.ringStartAngle, sweep, false, arcPaint());
   }
 
   @override

@@ -6,6 +6,7 @@ import 'package:speakdaily/features/conversation/widget/conversation_visual.dart
 import 'package:speakdaily/features/conversation/widget/text_reply_bar.dart';
 import 'package:speakdaily/features/conversation/widget/voice_controls.dart';
 import 'package:speakdaily/features/conversation/widget/voice_waveform.dart';
+import 'package:speakdaily/product/utils/constants/app_curves.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 
@@ -39,7 +40,7 @@ final class _ConversationControlsState extends State<ConversationControls> {
           ),
           AnimatedCrossFade(
             duration: AppDurations.medium,
-            sizeCurve: Curves.easeOutCubic,
+            sizeCurve: AppCurves.standard,
             crossFadeState: _keyboardMode
                 ? CrossFadeState.showSecond
                 : CrossFadeState.showFirst,

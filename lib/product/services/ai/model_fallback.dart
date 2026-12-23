@@ -1,4 +1,5 @@
 import 'package:firebase_ai/firebase_ai.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 
 typedef ModelRequest<T> = Future<T> Function();
@@ -22,7 +23,7 @@ final class ModelFallback {
       return await first().timeout(timeout);
     } on Object catch (e, st) {
       if (_isConfigurationError(e)) rethrow;
-      _reporter.recordError(e, st, reason: 'Ai.modelFallback');
+      _reporter.recordError(e, st, reason: AppLogTags.aiModelFallback);
     }
     final result = await second().timeout(timeout);
     _preferBackup = !_preferBackup;

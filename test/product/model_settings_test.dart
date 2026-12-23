@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:speakdaily/product/models/model_settings_model.dart';
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
 import 'package:speakdaily/product/utils/enums/remote_config_key.dart';
 
 void main() {
@@ -15,7 +15,7 @@ void main() {
     );
     expect(
       const ModelSettingsModel(
-        voiceModel: AppConstants.deviceVoiceModel,
+        voiceModel: AppAiConstants.deviceVoiceModel,
       ).usesCloudVoice,
       isFalse,
     );

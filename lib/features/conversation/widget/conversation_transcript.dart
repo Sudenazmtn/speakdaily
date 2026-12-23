@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:speakdaily/product/components/chat/chat_bubble.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
+import 'package:speakdaily/product/utils/constants/app_curves.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
@@ -42,7 +43,7 @@ final class _ConversationTranscriptState extends State<ConversationTranscript> {
         .animateTo(
           _scroll.position.maxScrollExtent,
           duration: AppDurations.medium,
-          curve: Curves.easeOutCubic,
+          curve: AppCurves.standard,
         )
         .ignore();
   }

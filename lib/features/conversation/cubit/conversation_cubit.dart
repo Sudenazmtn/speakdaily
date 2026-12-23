@@ -8,6 +8,7 @@ import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/conversation_phase.dart';
 import 'package:speakdaily/product/utils/enums/turn_role.dart';
 import 'package:speakdaily/product/utils/enums/view_status.dart';
@@ -52,7 +53,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
       emit(state.copyWith(status: ViewStatus.success));
       await _receiveReply(opener);
     } on Object catch (e, st) {
-      _fail(e, st, 'Conversation.start', status: ViewStatus.failure);
+      _fail(e, st, AppLogTags.conversationStart, status: ViewStatus.failure);
     }
   }
 
@@ -70,7 +71,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
           return;
       }
     } on Object catch (e, st) {
-      _fail(e, st, 'Conversation.onMicPressed');
+      _fail(e, st, AppLogTags.conversationOnMicPressed);
     }
   }
 
@@ -119,7 +120,12 @@ final class ConversationCubit extends Cubit<ConversationState> {
         state.copyWith(reportStatus: ViewStatus.success, feedback: feedback),
       );
     } on Object catch (e, st) {
-      _fail(e, st, 'Conversation.finish', reportStatus: ViewStatus.failure);
+      _fail(
+        e,
+        st,
+        AppLogTags.conversationFinish,
+        reportStatus: ViewStatus.failure,
+      );
       return;
     }
     await _saveCompletion();
@@ -129,7 +135,11 @@ final class ConversationCubit extends Cubit<ConversationState> {
     try {
       await _speech.initialize();
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Conversation.speech');
+      DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.conversationSpeech,
+      );
     }
   }
 
@@ -210,7 +220,7 @@ final class ConversationCubit extends Cubit<ConversationState> {
       if (isClosed) return;
       await _receiveReply(reply);
     } on Object catch (e, st) {
-      _fail(e, st, 'Conversation.sendTurn', pendingRetryText: text);
+      _fail(e, st, AppLogTags.conversationSendTurn, pendingRetryText: text);
     }
   }
 
@@ -230,7 +240,11 @@ final class ConversationCubit extends Cubit<ConversationState> {
     try {
       await _speech.speak(reply);
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Conversation.speak');
+      DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.conversationSpeak,
+      );
     }
     if (isClosed || !state.phase.isSpeaking) return;
     emit(state.copyWith(phase: ConversationPhase.idle));
@@ -245,7 +259,11 @@ final class ConversationCubit extends Cubit<ConversationState> {
       if (isClosed) return;
       emit(state.copyWith(saveStatus: ViewStatus.success));
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Conversation.save');
+      DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.conversationSave,
+      );
       if (isClosed) return;
       emit(state.copyWith(saveStatus: ViewStatus.failure));
     }
@@ -255,7 +273,11 @@ final class ConversationCubit extends Cubit<ConversationState> {
     try {
       await _speech.stopAll();
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Conversation.stop');
+      DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.conversationStop,
+      );
     }
   }
 

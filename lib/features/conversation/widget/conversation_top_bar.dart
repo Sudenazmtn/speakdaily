@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_cubit.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
-import 'package:speakdaily/product/components/widgets/scenario_icon.dart';
+import 'package:speakdaily/product/components/icon/scenario_icon.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_icons.dart';

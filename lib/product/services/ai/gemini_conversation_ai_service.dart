@@ -8,6 +8,7 @@ import 'package:speakdaily/product/models/session_feedback_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/ai/conversation_prompts.dart';
 import 'package:speakdaily/product/services/ai/model_fallback.dart';
+import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
@@ -102,7 +103,7 @@ final class GeminiConversationAiService implements ConversationAiService {
       model: model,
       systemInstruction: Content.system(ConversationPrompts.partnerRules),
       generationConfig: GenerationConfig(
-        temperature: AppConstants.partnerTemperature,
+        temperature: AppAiConstants.partnerTemperature,
         thinkingConfig: thinkingLevel == null
             ? null
             : ThinkingConfig.withThinkingLevel(thinkingLevel),
@@ -114,8 +115,8 @@ final class GeminiConversationAiService implements ConversationAiService {
     model: model,
     systemInstruction: Content.system(ConversationPrompts.coachRules),
     generationConfig: GenerationConfig(
-      temperature: AppConstants.coachTemperature,
-      responseMimeType: 'application/json',
+      temperature: AppAiConstants.coachTemperature,
+      responseMimeType: AppAiConstants.feedbackMimeType,
       responseSchema: ConversationPrompts.feedbackSchema,
     ),
   );

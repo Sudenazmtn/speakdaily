@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_speech_constants.dart';
 
 final class SoundLevelNormalizer {
-  double _min = AppConstants.soundLevelMinSeed;
-  double _max = AppConstants.soundLevelMaxSeed;
+  double _min = AppSpeechConstants.soundLevelMinSeed;
+  double _max = AppSpeechConstants.soundLevelMaxSeed;
 
   double normalize(double level) {
     _min = math.min(_min, level);

@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:speakdaily/product/components/card/glass_card.dart';
-import 'package:speakdaily/product/components/widgets/app_chip.dart';
-import 'package:speakdaily/product/components/widgets/scenario_icon.dart';
+import 'package:speakdaily/product/components/chip/app_chip.dart';
+import 'package:speakdaily/product/components/icon/scenario_icon.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';

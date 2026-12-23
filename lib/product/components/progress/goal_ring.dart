@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:speakdaily/product/components/progress/goal_ring_painter.dart';
+import 'package:speakdaily/product/utils/constants/app_curves.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 
@@ -22,7 +23,7 @@ final class GoalRing extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: progress.clamp(0, 1)),
       duration: AppDurations.goalFill,
-      curve: Curves.easeOutCubic,
+      curve: AppCurves.standard,
       child: child,
       builder: (context, value, child) => CustomPaint(
         size: Size.square(size),

@@ -4,6 +4,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:speakdaily/product/models/model_settings_model.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/remote_config_key.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 
@@ -35,7 +36,7 @@ final class RemoteConfigService {
     try {
       await _config.fetch();
     } on Object catch (e, st) {
-      _reporter.recordError(e, st, reason: 'RemoteConfig.fetch');
+      _reporter.recordError(e, st, reason: AppLogTags.remoteConfigFetch);
     }
   }
 

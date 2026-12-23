@@ -1,6 +1,7 @@
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/di_manager.dart';
 import 'package:speakdaily/product/init/firebase/firebase_initializer.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 
 abstract final class AppBootstrapper {
   static Future<AppRuntime> prepare() async {
@@ -24,7 +25,7 @@ abstract final class AppBootstrapper {
       DIManager.errorReporter.recordError(
         e,
         st,
-        reason: 'Bootstrap.remoteConfig',
+        reason: AppLogTags.bootstrapRemoteConfig,
       );
     }
   }

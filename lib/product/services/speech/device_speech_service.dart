@@ -7,8 +7,9 @@ import 'package:speakdaily/product/services/speech/speech_error_mapper.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
 import 'package:speakdaily/product/services/speech/voice_player.dart';
 import 'package:speakdaily/product/services/speech/voice_selector.dart';
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
+import 'package:speakdaily/product/utils/constants/app_speech_constants.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
@@ -49,12 +50,12 @@ final class DeviceSpeechService implements SpeechService {
       onStatus: _handleStatus,
       onError: _handleError,
     );
-    await _tts.setLanguage(AppConstants.ttsLanguage);
+    await _tts.setLanguage(AppSpeechConstants.ttsLanguage);
     await _selectBestVoice();
     await _tts.setSpeechRate(
-      kIsWeb ? AppConstants.ttsRateWeb : AppConstants.ttsRateMobile,
+      kIsWeb ? AppSpeechConstants.ttsRateWeb : AppSpeechConstants.ttsRateMobile,
     );
-    await _tts.setPitch(AppConstants.ttsPitch);
+    await _tts.setPitch(AppSpeechConstants.ttsPitch);
     await _tts.awaitSpeakCompletion(true);
     return ready;
   }
@@ -82,7 +83,7 @@ final class DeviceSpeechService implements SpeechService {
       onSoundLevelChange: (level) =>
           _soundLevel.value = _normalizer.normalize(level),
       listenOptions: SpeechListenOptions(
-        localeId: AppConstants.speechLocaleId,
+        localeId: AppSpeechConstants.speechLocaleId,
         cancelOnError: true,
         listenMode: ListenMode.dictation,
         pauseFor: AppDurations.speechPause,
@@ -129,7 +130,7 @@ final class DeviceSpeechService implements SpeechService {
       );
       return true;
     } on Object catch (e, st) {
-      _reporter.recordError(e, st, reason: 'Speech.cloudVoice');
+      _reporter.recordError(e, st, reason: AppLogTags.speechCloudVoice);
       return started;
     }
   }
@@ -142,20 +143,20 @@ final class DeviceSpeechService implements SpeechService {
 
   Future<void> _selectBestVoice() async {
     try {
-      for (var i = 0; i < AppConstants.ttsVoiceLoadAttempts; i++) {
+      for (var i = 0; i < AppSpeechConstants.ttsVoiceLoadAttempts; i++) {
         final voices = await _tts.getVoices;
         if (voices is List && voices.isNotEmpty) {
           final voice = VoiceSelector.pick(voices);
           if (voice != null) {
             await _tts.setVoice(voice);
-            _reporter.log('TTS voice: ${voice.values.join(' / ')}');
+            _reporter.log(AppLogTags.deviceVoice(voice.values.join(' / ')));
           }
           return;
         }
         await Future<void>.delayed(AppDurations.ttsVoiceLoadRetry);
       }
     } on Object catch (e, st) {
-      _reporter.recordError(e, st, reason: 'Speech.selectVoice');
+      _reporter.recordError(e, st, reason: AppLogTags.speechSelectVoice);
     }
   }
 
