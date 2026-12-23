@@ -1,3 +1,4 @@
+import 'package:speakdaily/product/init/data/demo_content.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/models/session_feedback_model.dart';
@@ -9,7 +10,7 @@ final class LocalSessionService implements SessionService {
   int _counter = 0;
 
   @override
-  String newSessionId() => 'local_${_counter++}';
+  String newSessionId() => '${DemoContent.sessionIdPrefix}${_counter++}';
 
   @override
   Future<void> createSession(String sessionId, ScenarioModel scenario) async {

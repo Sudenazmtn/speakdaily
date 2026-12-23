@@ -1,31 +1,31 @@
 import 'package:collection/collection.dart';
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
 
 part 'model_settings_model.freezed.dart';
 
 @freezed
 abstract class ModelSettingsModel with _$ModelSettingsModel {
   const factory({
-    @Default(AppConstants.defaultChatModel) String chatModel,
-    @Default(AppConstants.defaultFeedbackModel) String feedbackModel,
-    @Default(AppConstants.defaultFallbackModel) String fallbackModel,
+    @Default(AppAiConstants.defaultChatModel) String chatModel,
+    @Default(AppAiConstants.defaultFeedbackModel) String feedbackModel,
+    @Default(AppAiConstants.defaultFallbackModel) String fallbackModel,
     ThinkingLevel? chatThinkingLevel,
-    @Default(AppConstants.defaultVoiceModel) String voiceModel,
-    @Default(AppConstants.defaultVoiceName) String voiceName,
+    @Default(AppAiConstants.defaultVoiceModel) String voiceModel,
+    @Default(AppAiConstants.defaultVoiceName) String voiceName,
   }) = _ModelSettingsModel;
 
   const new _();
 
   factory fallback() => ModelSettingsModel(
     chatThinkingLevel: parseThinkingLevel(
-      AppConstants.defaultChatThinkingLevel,
+      AppAiConstants.defaultChatThinkingLevel,
     ),
   );
 
   bool get usesCloudVoice =>
-      voiceModel.trim().toLowerCase() != AppConstants.deviceVoiceModel;
+      voiceModel.trim().toLowerCase() != AppAiConstants.deviceVoiceModel;
 
   String? backupFor(String model) =>
       [fallbackModel, feedbackModel, chatModel].firstWhereOrNull(

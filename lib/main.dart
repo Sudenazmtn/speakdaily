@@ -10,6 +10,7 @@ import 'package:speakdaily/product/init/bootstrap/app_bootstrapper.dart';
 import 'package:speakdaily/product/init/di/di_manager.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/localization/localization_manager.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 
 Future<void> main() async {
@@ -28,7 +29,11 @@ Future<void> main() async {
       runApp(const LocalizationManager(child: App()));
     },
     (error, stackTrace) {
-      developer.log('Unhandled error', error: error, stackTrace: stackTrace);
+      developer.log(
+        AppLogTags.unhandledError,
+        error: error,
+        stackTrace: stackTrace,
+      );
       if (getIt.isRegistered<ErrorReporter>()) {
         DIManager.errorReporter.recordError(error, stackTrace, fatal: true);
       }

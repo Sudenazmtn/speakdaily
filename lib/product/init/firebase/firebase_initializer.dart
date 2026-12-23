@@ -5,11 +5,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:speakdaily/firebase_options.dart';
 import 'package:speakdaily/product/init/config/app_environment.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/demo_reason.dart';
 
 abstract final class FirebaseInitializer {
-  static const _logName = 'FirebaseInitializer';
-
   static Future<DemoReason?> initialize() async {
     try {
       if (Firebase.apps.isEmpty) {
@@ -18,7 +17,7 @@ abstract final class FirebaseInitializer {
         );
       }
     } on Object catch (e, st) {
-      _log('Firebase not configured', e, st);
+      _log(AppLogTags.firebaseNotConfigured, e, st);
       return DemoReason.firebaseNotConfigured;
     }
     return await _activateAppCheck();
@@ -27,7 +26,7 @@ abstract final class FirebaseInitializer {
   static void _log(String message, Object error, StackTrace stackTrace) =>
       developer.log(
         message,
-        name: _logName,
+        name: AppLogTags.firebaseInitializer,
         error: error,
         stackTrace: stackTrace,
       );
@@ -48,7 +47,7 @@ abstract final class FirebaseInitializer {
       );
       return null;
     } on Object catch (e, st) {
-      _log('App Check failed', e, st);
+      _log(AppLogTags.appCheckFailed, e, st);
       return DemoReason.appCheckFailed;
     }
   }

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/auth/cubit/auth_form_state.dart';
 import 'package:speakdaily/product/init/di/di_manager.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/auth_method.dart';
 import 'package:speakdaily/product/utils/enums/view_status.dart';
 import 'package:speakdaily/product/utils/error/auth_exception.dart';
@@ -71,7 +72,7 @@ final class AuthFormCubit extends Cubit<AuthFormState> {
     DIManager.errorReporter.recordError(
       error,
       stackTrace,
-      reason: 'AuthForm.${method.name}',
+      reason: AppLogTags.authForm(method.name),
     );
     if (isClosed) return;
     emit(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:speakdaily/product/components/chat/chat_bubble.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
+import 'package:speakdaily/product/utils/constants/app_curves.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
@@ -23,15 +24,13 @@ final class ConversationTranscript extends StatefulWidget {
 final class _ConversationTranscriptState extends State<ConversationTranscript> {
   final ScrollController _scroll = ScrollController();
 
-  int get _itemCount =>
-      widget.turns.length + (widget.partialTranscript.isEmpty ? 0 : 1);
+  int _countOf(ConversationTranscript transcript) =>
+      transcript.turns.length + (transcript.partialTranscript.isEmpty ? 0 : 1);
 
   @override
   void didUpdateWidget(ConversationTranscript oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final oldCount =
-        oldWidget.turns.length + (oldWidget.partialTranscript.isEmpty ? 0 : 1);
-    if (oldCount != _itemCount) {
+    if (_countOf(oldWidget) != _countOf(widget)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
     }
   }
@@ -42,7 +41,7 @@ final class _ConversationTranscriptState extends State<ConversationTranscript> {
         .animateTo(
           _scroll.position.maxScrollExtent,
           duration: AppDurations.medium,
-          curve: Curves.easeOutCubic,
+          curve: AppCurves.standard,
         )
         .ignore();
   }
@@ -66,7 +65,7 @@ final class _ConversationTranscriptState extends State<ConversationTranscript> {
       child: ListView.builder(
         controller: _scroll,
         padding: AppPaddings.horizontalM + AppPaddings.topM,
-        itemCount: _itemCount,
+        itemCount: _countOf(widget),
         itemBuilder: (context, index) {
           if (index == widget.turns.length) {
             return ChatBubble(

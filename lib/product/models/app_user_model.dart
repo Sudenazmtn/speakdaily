@@ -22,7 +22,10 @@ abstract class AppUserModel with _$AppUserModel {
     return name.split(' ').first;
   }
 
+  String get contactName => displayName ?? email ?? '';
+
   String get initial {
+    if (isGuest) return '';
     final source = (displayName?.trim().isNotEmpty ?? false)
         ? displayName!.trim()
         : email ?? '';

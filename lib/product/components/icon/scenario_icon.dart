@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
+import 'package:speakdaily/product/utils/constants/app_keys.dart';
 import 'package:speakdaily/product/utils/constants/app_radius.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
 import 'package:speakdaily/product/utils/constants/app_shadows.dart';
@@ -20,7 +21,7 @@ final class ScenarioIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final visual = scenario.visual;
     return Hero(
-      tag: 'scenario-${scenario.id}',
+      tag: AppKeys.scenarioHero(scenario.id),
       child: Container(
         width: size,
         height: size,

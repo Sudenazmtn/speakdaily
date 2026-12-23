@@ -1,14 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_patterns.dart';
 
 abstract final class AuthValidators {
-  static final RegExp _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
-
   static String? email(String? value) {
     final text = value?.trim() ?? '';
     if (text.isEmpty) return LocaleKeys.validation_emailRequired.tr();
-    if (!_email.hasMatch(text)) return LocaleKeys.validation_emailInvalid.tr();
+    if (!AppPatterns.email.hasMatch(text)) {
+      return LocaleKeys.validation_emailInvalid.tr();
+    }
     return null;
   }
 

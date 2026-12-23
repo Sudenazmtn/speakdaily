@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:speakdaily/product/models/app_user_model.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
+import 'package:speakdaily/product/utils/constants/app_auth_codes.dart';
 import 'package:speakdaily/product/utils/error/auth_exception.dart';
 
 final class FirebaseAuthService implements AuthService {
@@ -10,12 +11,6 @@ final class FirebaseAuthService implements AuthService {
 
   final FirebaseAuth _auth;
   Future<void>? _googleInitialization;
-
-  static const _credentialInUse = 'credential-already-in-use';
-  static const _popupClosedCodes = {
-    'popup-closed-by-user',
-    'cancelled-popup-request',
-  };
 
   @override
   Stream<AppUserModel?> authStateChanges() => _auth.userChanges().map(_toModel);
@@ -88,11 +83,11 @@ final class FirebaseAuthService implements AuthService {
           ? await guest.linkWithCredential(credential)
           : await _auth.signInWithCredential(credential);
     } on FirebaseAuthException catch (e) {
-      if (_popupClosedCodes.contains(e.code)) {
+      if (AppAuthCodes.popupClosed.contains(e.code)) {
         throw const AuthException(AuthError.cancelled);
       }
       final existing = e.credential;
-      if (e.code == _credentialInUse && existing != null) {
+      if (e.code == AppAuthCodes.credentialInUse && existing != null) {
         await _auth.signInWithCredential(existing);
         return;
       }

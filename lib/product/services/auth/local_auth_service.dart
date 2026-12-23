@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:speakdaily/product/init/data/demo_content.dart';
 import 'package:speakdaily/product/models/app_user_model.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/utils/error/auth_exception.dart';
@@ -10,9 +11,6 @@ final class LocalAuthService implements AuthService {
   final Map<String, ({String password, AppUserModel user})> _accounts = {};
   AppUserModel? _current;
   int _counter = 0;
-
-  static const _demoGoogleEmail = 'demo.google@speakdaily.app';
-  static const _demoGoogleName = 'Demo Google';
 
   @override
   Stream<AppUserModel?> authStateChanges() => Stream.multi((controller) {
@@ -76,16 +74,16 @@ final class LocalAuthService implements AuthService {
   @override
   Future<void> continueWithGoogle() async {
     final guest = _current;
-    final existing = _accounts[_demoGoogleEmail];
+    final existing = _accounts[DemoContent.googleEmail];
     final user =
         existing?.user ??
         AppUserModel(
           uid: guest != null && guest.isGuest ? guest.uid : _nextUid(),
           isGuest: false,
-          email: _demoGoogleEmail,
-          displayName: _demoGoogleName,
+          email: DemoContent.googleEmail,
+          displayName: DemoContent.googleName,
         );
-    _accounts[_demoGoogleEmail] = (password: '', user: user);
+    _accounts[DemoContent.googleEmail] = (password: '', user: user);
     _set(user);
   }
 
@@ -100,5 +98,5 @@ final class LocalAuthService implements AuthService {
     _changes.add(user);
   }
 
-  String _nextUid() => 'local_user_${_counter++}';
+  String _nextUid() => '${DemoContent.userIdPrefix}${_counter++}';
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:speakdaily/product/utils/constants/app_curves.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 
@@ -28,7 +29,7 @@ final class _FadeSlideInState extends State<FadeSlideIn>
   );
   late final Animation<double> _progress = CurvedAnimation(
     parent: _controller,
-    curve: Curves.easeOutCubic,
+    curve: AppCurves.standard,
   );
   Timer? _delay;
 

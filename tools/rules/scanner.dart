@@ -55,7 +55,7 @@ final RegExp _publicWidget = RegExp(
 final RegExp _catch = RegExp(r'\bcatch\s*\(');
 
 /// Hata raporlanıyor ya da (e, st) raporlayan bir yardımcıya iletiliyor.
-final RegExp _reports = RegExp(r'recordError|\(\s*e\s*,\s*st\b');
+final RegExp _reports = RegExp(r'recordError|\b_fail\(|\(\s*e\s*,\s*st\b');
 
 List<Violation> scan(ScanTarget target) {
   final file = File(target.path);

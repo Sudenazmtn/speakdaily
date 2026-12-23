@@ -47,6 +47,8 @@ Değişen her dosyayı **tamamen** oku.
 - [ ] `copyWith`'e geçilen `null` bilinçli (alanı temizler).
 - [ ] Her `await` sonrası `if (isClosed) return;`; platform callback'lerinde de.
 - [ ] Yüksek frekanslı veri (mikrofon seviyesi) state'e yazılmıyor.
+- [ ] `view/` dosyası yalnızca ekranı kuruyor; mantık cubit'te, form ve sayfa akışı `mixin/`'de (§ 4.3.2).
+- [ ] Yeni sabit doğru konu dosyasında; `AppConstants`'a yalnızca ürün kuralı eklenmiş (§ 8.4).
 - [ ] View 4 durumu ele alıyor; tek seferlik yan etkiler `BlocListener` ile.
 
 **AI & ses**

@@ -217,7 +217,7 @@ return $default(_that.chatModel,_that.feedbackModel,_that.fallbackModel,_that.ch
 
 
 class _ModelSettingsModel extends ModelSettingsModel {
-  const _ModelSettingsModel({this.chatModel = AppConstants.defaultChatModel, this.feedbackModel = AppConstants.defaultFeedbackModel, this.fallbackModel = AppConstants.defaultFallbackModel, this.chatThinkingLevel, this.voiceModel = AppConstants.defaultVoiceModel, this.voiceName = AppConstants.defaultVoiceName}): super._();
+  const _ModelSettingsModel({this.chatModel = AppAiConstants.defaultChatModel, this.feedbackModel = AppAiConstants.defaultFeedbackModel, this.fallbackModel = AppAiConstants.defaultFallbackModel, this.chatThinkingLevel, this.voiceModel = AppAiConstants.defaultVoiceModel, this.voiceName = AppAiConstants.defaultVoiceName}): super._();
   
 
 @override@JsonKey() final  String chatModel;

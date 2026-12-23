@@ -6,14 +6,18 @@ import 'package:speakdaily/product/init/di/di_manager.dart';
 import 'package:speakdaily/product/models/app_user_model.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/enums/auth_status.dart';
 
 final class AuthCubit extends Cubit<AuthState> {
   new(this._auth) : super(const AuthState()) {
     _subscription = _auth.authStateChanges().listen(
       _onUserChanged,
-      onError: (Object e, StackTrace st) =>
-          DIManager.errorReporter.recordError(e, st, reason: 'Auth.changes'),
+      onError: (Object e, StackTrace st) => DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.authChanges,
+      ),
     );
   }
 
@@ -34,7 +38,11 @@ final class AuthCubit extends Cubit<AuthState> {
     try {
       await _auth.signOut();
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Auth.signOut');
+      DIManager.errorReporter.recordError(
+        e,
+        st,
+        reason: AppLogTags.authSignOut,
+      );
     }
   }
 

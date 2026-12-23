@@ -56,7 +56,7 @@ final class HomeCubit extends Cubit<HomeState> {
       if (isClosed) return;
       emit(state.copyWith(status: ViewStatus.success, progress: progress));
     } on Object catch (e, st) {
-      DIManager.errorReporter.recordError(e, st, reason: 'Home.load');
+      DIManager.errorReporter.recordError(e, st, reason: AppLogTags.homeLoad);
       if (isClosed) return;
       emit(state.copyWith(
         status: ViewStatus.failure,
@@ -112,6 +112,18 @@ if ((changed ?? false) && context.mounted) {
 
 **Yüksek frekanslı UI verisi state'e girmez.** Mikrofon seviyesi saniyede onlarca kez değişir; state'e yazmak tüm ekranı yeniden çizer. Cubit bunu `ValueListenable<double> get soundLevel` olarak dışarı verir; yalnızca animasyon widget'ları (`AiOrb`, `VoiceWaveform`, `GlowMicButton`) dinler.
 
+#### 4.3.2 Ekran dosyasında mantık olmaz
+
+`view/` dosyası yalnızca ekranı kurar: provider kabuğu, `BlocListener` / `BlocBuilder`, yerleşim. Şunlar orada **yazılmaz** (kural: `view-logic`):
+
+| Ne | Nereye |
+|---|---|
+| İş mantığı, servis çağrısı | Cubit |
+| Form controller'ları, `GlobalKey`, gönderme | `mixin/` (ör. `lib/features/auth/mixin/login_form_mixin.dart`), form `widget/` altında |
+| Sayfa / sheet açıp sonucuna göre davranma | `mixin/` (ör. `lib/features/conversation/mixin/conversation_flow_mixin.dart`) |
+| State'ten türetilen değer | State ya da model getter'ı (`HomeState.quickStartScenario`) |
+| Duruma göre renk / ikon / etiket | Görsel enum (`ConversationVisual`) |
+
 ### 4.4 View — 4 durum zorunlu
 
 ```dart
@@ -137,15 +149,15 @@ Tek seferlik yan etkiler (rapor sheet'ini açmak, snackbar) `BlocListener` ile y
 - **`AuthFormCubit` (ekran kapsamlı):** karşılama, giriş, kayıt ve şifre sıfırlama ekranlarının her biri kendi örneğini oluşturur. Tek metot `_run(method, action)` kalıbı: `actionStatus` + `activeMethod` (hangi butonun yüklendiği) + `errorMessage`. İptal edilen Google girişi (`AuthException(AuthError.cancelled)`) hata göstermez.
 - **Navigasyon state'ten gelir:** başarılı girişten sonra ekran kendisi yönlendirme yapmaz; oturum değişince router `AuthRedirect` (`lib/product/init/router/auth_redirect.dart`) ile doğru sayfaya geçer. Ekran yalnızca geri bildirim (snackbar) gösterir.
 - **Misafir → hesap:** misafir (anonim) kullanıcı kayıt olunca veya Google ile girince hesap **bağlanır** (aynı `uid`), Firestore verisi korunur. Var olan bir hesaba giriş yaparsa misafir verisi taşınmaz; giriş ekranı bunu `AuthNotice` ile söyler.
-- Form controller'ları widget'ta tutulur, doğrulama `AuthValidators` ile; cubit yalnızca son değerleri alır.
+- Form controller'ları `AuthFormMixin` ve onu genişleten form mixin'lerindedir (`LoginFormMixin`…), doğrulama `AuthValidators` ile; cubit yalnızca son değerleri alır.
 
 ---
 
 ## 6. Mixin Politikası
 
-- Mixin yalnızca UI yardımcıları içindir (controller dispose, scroll yardımcıları).
+- Mixin yalnızca UI tarafı içindir: form / scroll controller'ları ve `dispose`, sayfa veya sheet açıp sonucunu cubit'e iletmek.
 - Mixin'de domain state ya da `DIManager.xService` çağrısı **yasak**; o mantık cubit'e aittir.
-- Tek widget kullanıyorsa ve 30 satırı geçmiyorsa mixin açılmaz.
+- Mantık ekrandan çıkıyorsa mixin tek kullanıcılı da olabilir; yalnızca birkaç satırlık lokal UI state'i (basılı efekti, animasyon) widget'ta kalır.
 
 ---
 

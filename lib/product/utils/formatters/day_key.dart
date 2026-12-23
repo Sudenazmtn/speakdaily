@@ -1,11 +1,15 @@
-extension DayKey on DateTime {
-  static const int _twoDigits = 2;
+import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_durations.dart';
 
+extension DayKey on DateTime {
   String get dayKey {
-    final month = this.month.toString().padLeft(_twoDigits, '0');
-    final day = this.day.toString().padLeft(_twoDigits, '0');
+    final month = this.month.toString().padLeft(
+      AppConstants.datePartDigits,
+      '0',
+    );
+    final day = this.day.toString().padLeft(AppConstants.datePartDigits, '0');
     return '$year-$month-$day';
   }
 
-  String get previousDayKey => subtract(const Duration(days: 1)).dayKey;
+  String get previousDayKey => subtract(AppDurations.day).dayKey;
 }

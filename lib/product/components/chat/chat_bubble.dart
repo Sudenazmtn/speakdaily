@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:speakdaily/product/components/animation/fade_slide_in.dart';
-import 'package:speakdaily/product/components/chat/assistant_avatar.dart';
+import 'package:speakdaily/product/components/avatar/assistant_avatar.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_gradients.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_radius.dart';
 import 'package:speakdaily/product/utils/constants/app_ratios.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
+import 'package:speakdaily/product/utils/constants/app_symbols.dart';
 import 'package:speakdaily/product/utils/constants/app_typography.dart';
 import 'package:speakdaily/product/utils/extensions/color_ext.dart';
 import 'package:speakdaily/product/utils/extensions/context_ext.dart';
@@ -22,8 +23,6 @@ final class ChatBubble extends StatelessWidget {
   final String text;
   final bool isUser;
   final bool draft;
-
-  static const _ellipsis = '…';
 
   BoxDecoration get _decoration {
     if (draft) {
@@ -57,7 +56,7 @@ final class ChatBubble extends StatelessWidget {
       padding: AppPaddings.horizontalM + AppPaddings.verticalS,
       decoration: _decoration,
       child: Text(
-        text.isEmpty ? _ellipsis : text,
+        text.isEmpty ? AppSymbols.ellipsis : text,
         style: context.textTheme.bodyMedium?.copyWith(
           color: draft ? AppColors.textSecondary : AppColors.textPrimary,
           fontStyle: draft ? FontStyle.italic : FontStyle.normal,

@@ -3,6 +3,7 @@ import 'dart:developer' as developer;
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
+import 'package:speakdaily/product/utils/constants/app_log_tags.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 
 final class CrashlyticsErrorReporter implements ErrorReporter {
@@ -23,8 +24,8 @@ final class CrashlyticsErrorReporter implements ErrorReporter {
   }) {
     if (kDebugMode) {
       developer.log(
-        reason ?? 'Recorded error',
-        name: 'ErrorReporter',
+        reason ?? AppLogTags.recordedError,
+        name: AppLogTags.errorReporter,
         error: error,
         stackTrace: stackTrace,
       );

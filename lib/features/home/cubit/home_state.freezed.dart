@@ -226,8 +226,8 @@ return $default(_that.status,_that.progress,_that.demoReason,_that.errorMessage)
 /// @nodoc
 
 
-class _HomeState implements HomeState {
-  const _HomeState({this.status = ViewStatus.initial, this.progress, this.demoReason, this.errorMessage});
+class _HomeState extends HomeState {
+  const _HomeState({this.status = ViewStatus.initial, this.progress, this.demoReason, this.errorMessage}): super._();
   
 
 @override@JsonKey() final  ViewStatus status;

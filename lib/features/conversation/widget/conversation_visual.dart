@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
+import 'package:speakdaily/product/utils/constants/app_icons.dart';
 import 'package:speakdaily/product/utils/constants/app_orb_specs.dart';
 import 'package:speakdaily/product/utils/enums/conversation_phase.dart';
 
@@ -75,6 +76,18 @@ enum ConversationVisual {
 
   bool get showsOrbit =>
       this == preparing || this == thinking || this == finishing;
+
+  IconData get micIcon => switch (this) {
+    listening => AppIcons.stop,
+    speaking => AppIcons.interrupt,
+    _ => AppIcons.mic,
+  };
+
+  String get micLabelKey => switch (this) {
+    listening => LocaleKeys.conversation_micStop,
+    speaking => LocaleKeys.conversation_micInterrupt,
+    _ => LocaleKeys.conversation_micStart,
+  };
 
   bool get isBusy => showsOrbit || this == finished;
 }

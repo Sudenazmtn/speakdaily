@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:speakdaily/product/services/speech/voice_player.dart';
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
 final class PcmAudioPlayer implements VoicePlayer {
@@ -21,13 +21,13 @@ final class PcmAudioPlayer implements VoicePlayer {
     final playback = Completer<void>();
     _playback = playback;
     await (_initialization ??= _soloud.init(
-      sampleRate: AppConstants.voiceSampleRate,
+      sampleRate: AppAiConstants.voiceSampleRate,
       channels: Channels.mono,
     ));
     if (playback.isCompleted) return;
     final source = _soloud.setBufferStream(
       bufferingType: BufferingType.released,
-      bufferingTimeNeeds: AppConstants.voiceBufferSeconds,
+      bufferingTimeNeeds: AppAiConstants.voiceBufferSeconds,
     );
     final feeding = _feed(source, chunks, playback, onStart);
     try {

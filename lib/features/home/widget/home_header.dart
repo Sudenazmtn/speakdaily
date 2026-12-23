@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
 import 'package:speakdaily/features/home/widget/streak_badge.dart';
-import 'package:speakdaily/product/components/widgets/account_avatar.dart';
+import 'package:speakdaily/product/components/avatar/account_avatar.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
 import 'package:speakdaily/product/models/app_user_model.dart';

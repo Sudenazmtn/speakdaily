@@ -1,15 +1,15 @@
-import 'package:speakdaily/product/utils/constants/app_constants.dart';
+import 'package:speakdaily/product/utils/constants/app_ai_constants.dart';
 
 enum RemoteConfigKey {
-  chatModel('gemini_chat_model', AppConstants.defaultChatModel),
-  feedbackModel('gemini_feedback_model', AppConstants.defaultFeedbackModel),
-  fallbackModel('gemini_fallback_model', AppConstants.defaultFallbackModel),
+  chatModel('gemini_chat_model', AppAiConstants.defaultChatModel),
+  feedbackModel('gemini_feedback_model', AppAiConstants.defaultFeedbackModel),
+  fallbackModel('gemini_fallback_model', AppAiConstants.defaultFallbackModel),
   chatThinkingLevel(
     'gemini_chat_thinking_level',
-    AppConstants.defaultChatThinkingLevel,
+    AppAiConstants.defaultChatThinkingLevel,
   ),
-  voiceModel('gemini_tts_model', AppConstants.defaultVoiceModel),
-  voiceName('gemini_tts_voice', AppConstants.defaultVoiceName);
+  voiceModel('gemini_tts_model', AppAiConstants.defaultVoiceModel),
+  voiceName('gemini_tts_voice', AppAiConstants.defaultVoiceName);
 
   new(this.key, this.defaultValue);
 

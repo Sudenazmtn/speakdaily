@@ -7,7 +7,7 @@ import 'package:speakdaily/features/home/cubit/home_state.dart';
 import 'package:speakdaily/features/home/widget/home_content.dart';
 import 'package:speakdaily/product/components/background/aurora_background.dart';
 import 'package:speakdaily/product/components/feedback/app_loading_indicator.dart';
-import 'package:speakdaily/product/components/widgets/error_retry.dart';
+import 'package:speakdaily/product/components/feedback/error_retry.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/utils/enums/view_status.dart';
 
