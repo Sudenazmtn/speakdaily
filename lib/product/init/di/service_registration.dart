@@ -67,6 +67,7 @@ void _registerLive(GetIt getIt) {
     ..registerFactory<ConversationAiService>(
       () => GeminiConversationAiService(
         getIt<RemoteConfigService>().modelSettings,
+        getIt<ErrorReporter>(),
       ),
     );
 }

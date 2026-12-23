@@ -29,9 +29,12 @@ firebase deploy --only remoteconfig         # remoteconfig.template.json
 
   | Parametre | Varsayılan |
   |---|---|
-  | `gemini_chat_model` | `gemini-3.5-flash` |
-  | `gemini_feedback_model` | `gemini-3.5-flash` |
+  | `gemini_chat_model` | `gemini-3.5-flash-lite` |
+  | `gemini_feedback_model` | `gemini-3.5-flash-lite` |
+  | `gemini_fallback_model` | `gemini-3.5-flash` (ana model cevap vermezse; ana modelle aynıysa diğer model yedek olur) |
   | `gemini_chat_thinking_level` | `low` |
+  | `gemini_tts_model` | `gemini-3.1-flash-tts-preview` (`device` yazılırsa cihaz sesi) |
+  | `gemini_tts_voice` | `Kore` |
 
 - **Firestore** veritabanı `(default)`, konum `nam5`.
 - **Android debug SHA-1 / SHA-256** parmak izleri Android uygulamasına eklendi. Release imzası oluşturunca onunkini de ekle:

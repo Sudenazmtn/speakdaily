@@ -1,18 +1,33 @@
 {
   "parameters": {
     "gemini_chat_model": {
-      "defaultValue": { "value": "gemini-3.5-flash" },
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
       "description": "Sohbet partneri Gemini modeli (Firebase AI Logic model listesinden).",
       "valueType": "STRING"
     },
     "gemini_feedback_model": {
-      "defaultValue": { "value": "gemini-3.5-flash" },
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
       "description": "Oturum sonu rapor modeli.",
+      "valueType": "STRING"
+    },
+    "gemini_fallback_model": {
+      "defaultValue": { "value": "gemini-3.5-flash" },
+      "description": "Ana model cevap vermezse kullanılan yedek model. Ana modelle aynıysa diğer model (sohbet / rapor) yedek olur.",
       "valueType": "STRING"
     },
     "gemini_chat_thinking_level": {
       "defaultValue": { "value": "low" },
       "description": "Sohbet modelinin düşünme seviyesi: minimal | low | medium | high | default.",
+      "valueType": "STRING"
+    },
+    "gemini_tts_model": {
+      "defaultValue": { "value": "gemini-3.1-flash-tts-preview" },
+      "description": "AI cevaplarını seslendiren Gemini TTS modeli. 'device' yazılırsa cihaz sesi kullanılır.",
+      "valueType": "STRING"
+    },
+    "gemini_tts_voice": {
+      "defaultValue": { "value": "Kore" },
+      "description": "Gemini TTS ses adı (Kore, Aoede, Puck, Charon…).",
       "valueType": "STRING"
     }
   }
