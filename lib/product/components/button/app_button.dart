@@ -19,6 +19,7 @@ final class AppButton extends StatefulWidget {
     required this.onPressed,
     super.key,
     this.icon,
+    this.leading,
     this.isLoading = false,
     this.gradient = AppGradients.primary,
     this.variant = AppButtonVariant.primary,
@@ -27,6 +28,7 @@ final class AppButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final Widget? leading;
   final bool isLoading;
   final LinearGradient gradient;
   final AppButtonVariant variant;
@@ -81,7 +83,11 @@ final class _AppButtonState extends State<AppButton> {
             child: Center(
               child: widget.isLoading
                   ? const AppLoadingIndicator.inline(color: AppColors.white)
-                  : _ButtonLabel(label: widget.label, icon: widget.icon),
+                  : _ButtonLabel(
+                      label: widget.label,
+                      icon: widget.icon,
+                      leading: widget.leading,
+                    ),
             ),
           ),
         ),
@@ -91,10 +97,11 @@ final class _AppButtonState extends State<AppButton> {
 }
 
 final class _ButtonLabel extends StatelessWidget {
-  const new({required this.label, this.icon});
+  const new({required this.label, this.icon, this.leading});
 
   final String label;
   final IconData? icon;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +112,7 @@ final class _ButtonLabel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSizes.xs,
         children: [
+          ?leading,
           if (icon != null) Icon(icon, color: AppColors.white),
           Flexible(
             child: Text(

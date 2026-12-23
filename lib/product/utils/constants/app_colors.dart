@@ -22,6 +22,11 @@ final class AppColors {
   static const textSecondary = Color(0xFFA5A8D6);
   static const textMuted = Color(0xFF6E719E);
 
+  static const googleBlue = Color(0xFF4285F4);
+  static const googleGreen = Color(0xFF34A853);
+  static const googleYellow = Color(0xFFFBBC05);
+  static const googleRed = Color(0xFFEA4335);
+
   static const white = Color(0xFFFFFFFF);
   static const transparent = Color(0x00000000);
 }

@@ -84,6 +84,7 @@ lib/
     │   ├── brand/                 # BrandMark
     │   ├── button/                # AppButton, AppIconButton
     │   ├── card/                  # GlassCard
+    │   ├── chat/                  # ChatBubble, AssistantAvatar
     │   ├── feedback/              # AppSnackBar, AppLoadingIndicator
     │   ├── progress/              # GoalRing
     │   ├── sheet/                 # AppSheet

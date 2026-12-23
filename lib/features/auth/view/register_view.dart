@@ -15,6 +15,7 @@ import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
+import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_icons.dart';
 import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 import 'package:speakdaily/product/utils/enums/auth_method.dart';
@@ -108,6 +109,9 @@ final class _RegisterFormState extends State<_RegisterForm> {
               label: LocaleKeys.auth_password.tr(),
               icon: AppIcons.lock,
               validator: AuthValidators.password,
+              helper: LocaleKeys.auth_passwordHint.tr(
+                args: ['${AppConstants.minPasswordLength}'],
+              ),
               autofillHints: const [AutofillHints.newPassword],
               isPassword: true,
             ),

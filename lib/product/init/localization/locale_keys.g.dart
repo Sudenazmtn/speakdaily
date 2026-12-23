@@ -71,9 +71,10 @@ abstract class LocaleKeys {
   static const home_greetingName = 'home_greetingName';
   static const home_account = 'home_account';
   static const welcome_tagline = 'welcome_tagline';
-  static const welcome_featureScenarios = 'welcome_featureScenarios';
-  static const welcome_featureFeedback = 'welcome_featureFeedback';
-  static const welcome_featureStreak = 'welcome_featureStreak';
+  static const welcome_previewPartner = 'welcome_previewPartner';
+  static const welcome_previewLearner = 'welcome_previewLearner';
+  static const welcome_previewTipLabel = 'welcome_previewTipLabel';
+  static const welcome_previewTip = 'welcome_previewTip';
   static const welcome_startAsGuest = 'welcome_startAsGuest';
   static const welcome_guestHint = 'welcome_guestHint';
   static const welcome_login = 'welcome_login';
@@ -87,6 +88,7 @@ abstract class LocaleKeys {
   static const auth_name = 'auth_name';
   static const auth_email = 'auth_email';
   static const auth_password = 'auth_password';
+  static const auth_passwordHint = 'auth_passwordHint';
   static const auth_confirmPassword = 'auth_confirmPassword';
   static const auth_loginButton = 'auth_loginButton';
   static const auth_registerButton = 'auth_registerButton';

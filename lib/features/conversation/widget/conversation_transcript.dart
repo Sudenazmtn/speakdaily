@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:speakdaily/features/conversation/widget/chat_bubble.dart';
+import 'package:speakdaily/product/components/chat/chat_bubble.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';

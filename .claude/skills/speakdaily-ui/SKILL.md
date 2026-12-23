@@ -87,7 +87,8 @@ Animasyon / scroll / text controller, basılı efekti, klavye-ses modu geçişi.
 | `FadeSlideIn` | Gecikmeli süzülerek giriş |
 | `GoalRing` | Dolan, parlayan dairesel ilerleme |
 | `BrandMark` | Marka işareti: ses dalgalı konuşma balonu (splash, karşılama, auth ekranları); `animated` ile dalga hareket eder, sistemde animasyonlar kapalıysa durur |
-| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`); `variant: AppButtonVariant.secondary` cam görünümlü, parlamasız ikincil buton |
+| `ChatBubble` / `AssistantAvatar` | Konuşma balonu (`draft`) ve AI avatarı (konuşma ekranı, karşılama örneği) |
+| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`, renkli logo için `leading`); `variant: AppButtonVariant.secondary` cam görünümlü, parlamasız ikincil buton |
 | `AccountAvatar` | Kullanıcı baş harfi ya da misafir ikonu (ana sayfa, hesap ekranı) |
 | `AppIconButton` | Yuvarlak cam ikon butonu (`highlighted`) |
 | `AppChip` | Küçük etiket (seviye, süre) |
