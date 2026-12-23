@@ -14,6 +14,7 @@ final class AuthTextField extends StatefulWidget {
     this.autofillHints,
     this.textInputAction = TextInputAction.next,
     this.onSubmitted,
+    this.helper,
     this.isPassword = false,
   });
 
@@ -25,6 +26,7 @@ final class AuthTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final TextInputAction textInputAction;
   final VoidCallback? onSubmitted;
+  final String? helper;
   final bool isPassword;
 
   @override
@@ -49,6 +51,7 @@ final class _AuthTextFieldState extends State<AuthTextField> {
       onFieldSubmitted: (_) => widget.onSubmitted?.call(),
       decoration: InputDecoration(
         labelText: widget.label,
+        helperText: widget.helper,
         prefixIcon: Icon(widget.icon),
         suffixIcon: widget.isPassword
             ? IconButton(

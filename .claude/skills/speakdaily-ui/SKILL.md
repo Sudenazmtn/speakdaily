@@ -29,6 +29,11 @@ Bu skill `speakdaily-flutter` çekirdeğinin parçasıdır; çekirdek kurallar h
 | Durum | `AppColors.green` (başarı), `AppColors.red` (hata) |
 | Metin | `AppColors.textPrimary`, `AppColors.textSecondary`, `AppColors.textMuted` |
 
+### 2.4 Marka İşareti ve Splash
+- İşaret tek çizimdir; geometrisi `AppBrandSpecs`'te (100'lük ızgara). Aynı yol `web/index.html`, `android/app/src/main/res/drawable/brand_mark.xml`, `ic_launcher_foreground.xml`, iOS `LaunchImage` ve uygulama ikonlarında da vardır; değişirse **hepsi birlikte** güncellenir.
+- Açılış sırası: yerel splash (web'de `#splash`) → `SplashView` (Firebase ve oturum hazırlanırken) → uygulama. İşaret hepsinde ortada ve `AppSizes.splashMark` boyutundadır, geçişte zıplamaz.
+- Splash'a yapay bekleme eklenmez.
+
 ### 2.3 Animasyon İlkeleri
 - **Animasyon gerçek duruma bağlıdır, süs değildir.** Ses dalgası gerçek mikrofon seviyesine, AI küresi gerçek tur durumuna (`ConversationPhase`), hedef halkası gerçek ilerlemeye bağlanır.
 - Her durumun rengi, etiketi ve enerjisi tek yerden gelir: `ConversationVisual` (`lib/features/conversation/widget/conversation_visual.dart`). `ConversationVisual.of(state)` state'i görsel duruma çevirir; küre, dalga, mikrofon, arka plan ve etiket bu tabloyu kullanır.
@@ -81,7 +86,9 @@ Animasyon / scroll / text controller, basılı efekti, klavye-ses modu geçişi.
 | `GlassCard` | Bulanık, yarı saydam kart |
 | `FadeSlideIn` | Gecikmeli süzülerek giriş |
 | `GoalRing` | Dolan, parlayan dairesel ilerleme |
-| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`); `variant: AppButtonVariant.secondary` cam görünümlü, parlamasız ikincil buton |
+| `BrandMark` | Marka işareti: ses dalgalı konuşma balonu (splash, karşılama, auth ekranları); `animated` ile dalga hareket eder, sistemde animasyonlar kapalıysa durur |
+| `ChatBubble` / `AssistantAvatar` | Konuşma balonu (`draft`) ve AI avatarı (konuşma ekranı, karşılama örneği) |
+| `AppButton` | Gradyanlı ana buton (`isLoading`, `icon`, renkli logo için `leading`); `variant: AppButtonVariant.secondary` cam görünümlü, parlamasız ikincil buton |
 | `AccountAvatar` | Kullanıcı baş harfi ya da misafir ikonu (ana sayfa, hesap ekranı) |
 | `AppIconButton` | Yuvarlak cam ikon butonu (`highlighted`) |
 | `AppChip` | Küçük etiket (seviye, süre) |
@@ -113,7 +120,7 @@ Bir widget 2+ feature'da kullanılıyorsa buraya taşınır ve tablo güncelleni
 | `AppTypography` | Satır yüksekliği, harf aralığı (yalnızca tema ve metin `copyWith`) |
 | `AppIcons` | Tüm ikonlar (`Icons.*` doğrudan kullanılmaz) |
 | `AppMaxLines` | Satır sınırı (`maxLines: AppMaxLines.single`) — dar alanlarda metin taşmasın diye |
-| `AppOrbSpecs`, `AppWaveSpecs`, `AppAuroraSpecs`, `AppRippleSpecs` | Animasyon katsayıları (yumuşatma, genlik, faz) |
+| `AppOrbSpecs`, `AppWaveSpecs`, `AppAuroraSpecs`, `AppRippleSpecs`, `AppBrandSpecs` | Çizim ve animasyon katsayıları (yumuşatma, genlik, faz) |
 | `AppConstants` | Paylaşılan iş kuralları |
 
 ### 8.1 AppSizes

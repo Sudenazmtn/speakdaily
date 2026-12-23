@@ -17,7 +17,7 @@ final class AppDurations {
   static const rippleCycle = Duration(milliseconds: 1800);
 
   static const authReadyTimeout = Duration(seconds: 5);
-  static const heroPulse = Duration(milliseconds: 2400);
+  static const brandWave = Duration(milliseconds: 2400);
   static const speechPause = Duration(seconds: 3);
   static const chatReplyTimeout = Duration(seconds: 10);
   static const feedbackTimeout = Duration(seconds: 30);

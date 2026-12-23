@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:speakdaily/app.dart';
+import 'package:speakdaily/features/splash/view/splash_view.dart';
 import 'package:speakdaily/product/init/bootstrap/app_bootstrapper.dart';
 import 'package:speakdaily/product/init/di/di_manager.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
@@ -15,6 +16,7 @@ Future<void> main() async {
   await runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      runApp(const SplashView());
       await EasyLocalization.ensureInitialized();
 
       final runtime = await AppBootstrapper.prepare();

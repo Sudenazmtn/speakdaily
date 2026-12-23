@@ -8,18 +8,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speakdaily/features/auth/cubit/auth_cubit.dart';
+import 'package:speakdaily/features/auth/view/forgot_password_view.dart';
 import 'package:speakdaily/features/auth/view/login_view.dart';
 import 'package:speakdaily/features/auth/view/register_view.dart';
 import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
-import 'package:speakdaily/features/conversation/widget/chat_bubble.dart';
 import 'package:speakdaily/features/conversation/widget/leave_session_sheet.dart';
 import 'package:speakdaily/features/conversation/widget/text_reply_bar.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
 import 'package:speakdaily/features/session_report/view/session_report_view.dart';
+import 'package:speakdaily/features/splash/view/splash_view.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
+import 'package:speakdaily/product/components/chat/chat_bubble.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
@@ -249,10 +251,33 @@ void main() {
   testWidgets('auth screens render on a phone without overflow', (
     tester,
   ) async {
-    for (final screen in const [WelcomeView(), LoginView(), RegisterView()]) {
+    for (final screen in const [
+      SplashView(),
+      WelcomeView(),
+      LoginView(),
+      RegisterView(),
+      ForgotPasswordView(),
+    ]) {
       await pumpScreen(tester, screen);
       expect(tester.takeException(), isNull, reason: '${screen.runtimeType}');
     }
+  });
+
+  testWidgets('welcome shows a sample correction', (tester) async {
+    await pumpScreen(tester, const WelcomeView());
+    await tester.pump(settle);
+    await tester.pump(settle);
+
+    expect(find.byType(ChatBubble), findsNWidgets(2));
+    expect(find.text('Could I get a coffee, please?'), findsOneWidget);
+  });
+
+  testWidgets('auth screens opened directly still offer a way back', (
+    tester,
+  ) async {
+    await pumpScreen(tester, const LoginView());
+
+    expect(find.byIcon(AppIcons.back), findsOneWidget);
   });
 
   testWidgets('register form validates before submitting', (tester) async {

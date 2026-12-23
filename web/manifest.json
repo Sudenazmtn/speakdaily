@@ -1,11 +1,11 @@
 {
-    "name": "speakdaily",
-    "short_name": "speakdaily",
+    "name": "SpeakDaily",
+    "short_name": "SpeakDaily",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0A26",
+    "theme_color": "#0A0A26",
+    "description": "Yapay zekâ ile sesli İngilizce konuşma pratiği.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

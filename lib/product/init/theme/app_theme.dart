@@ -3,6 +3,7 @@ import 'package:speakdaily/product/init/theme/app_text_theme.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
 import 'package:speakdaily/product/utils/constants/app_radius.dart';
+import 'package:speakdaily/product/utils/constants/app_sizes.dart';
 
 abstract final class AppTheme {
   static ThemeData get dark {
@@ -37,7 +38,29 @@ abstract final class AppTheme {
         hintStyle: TextStyle(color: AppColors.textMuted),
         border: OutlineInputBorder(
           borderRadius: AppRadius.allXXL,
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: AppColors.stroke),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: AppRadius.allXXL,
+          borderSide: BorderSide(color: AppColors.stroke),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: AppRadius.allXXL,
+          borderSide: BorderSide(
+            color: AppColors.violet,
+            width: AppSizes.inputFocusBorder,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.allXXL,
+          borderSide: BorderSide(color: AppColors.red),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: AppRadius.allXXL,
+          borderSide: BorderSide(
+            color: AppColors.red,
+            width: AppSizes.inputFocusBorder,
+          ),
         ),
         contentPadding: AppPaddings.horizontalM,
       ),

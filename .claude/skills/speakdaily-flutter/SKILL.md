@@ -71,6 +71,7 @@ lib/
 ├── app.dart                       # MaterialApp.router
 ├── main.dart                      # runZonedGuarded + bootstrap + global error handler'lar
 ├── features/
+│   ├── splash/                    # Açılış ekranı (servisler hazırlanırken)
 │   ├── auth/                      # Karşılama, giriş, kayıt, şifre sıfırlama + global AuthCubit
 │   ├── account/                   # Hesap ekranı (misafir → hesap, çıkış)
 │   ├── home/
@@ -80,8 +81,10 @@ lib/
     ├── components/                # Ortak UI katmanı (§ 9A)
     │   ├── animation/             # FadeSlideIn
     │   ├── background/            # AuroraBackground
+    │   ├── brand/                 # BrandMark
     │   ├── button/                # AppButton, AppIconButton
     │   ├── card/                  # GlassCard
+    │   ├── chat/                  # ChatBubble, AssistantAvatar
     │   ├── feedback/              # AppSnackBar, AppLoadingIndicator
     │   ├── progress/              # GoalRing
     │   ├── sheet/                 # AppSheet

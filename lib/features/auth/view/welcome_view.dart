@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,10 +7,10 @@ import 'package:speakdaily/features/auth/cubit/auth_form_cubit.dart';
 import 'package:speakdaily/features/auth/cubit/auth_form_state.dart';
 import 'package:speakdaily/features/auth/widget/auth_footer_link.dart';
 import 'package:speakdaily/features/auth/widget/auth_form_feedback.dart';
-import 'package:speakdaily/features/auth/widget/welcome_feature_row.dart';
-import 'package:speakdaily/features/auth/widget/welcome_hero.dart';
+import 'package:speakdaily/features/auth/widget/welcome_preview.dart';
 import 'package:speakdaily/product/components/animation/fade_slide_in.dart';
 import 'package:speakdaily/product/components/background/aurora_background.dart';
+import 'package:speakdaily/product/components/brand/brand_mark.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/init/localization/locale_keys.g.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
@@ -40,36 +42,51 @@ final class _WelcomeBody extends StatelessWidget {
       body: AuroraBackground(
         child: SafeArea(
           child: AuthFormFeedback(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: AppPaddings.allXL,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: AppSizes.authMaxWidth,
-                  ),
-                  child: Column(
-                    spacing: AppSizes.xl,
-                    children: [
-                      const FadeSlideIn(child: WelcomeHero()),
-                      const FadeSlideIn(
-                        delay: AppDurations.staggerStep,
-                        child: _WelcomeIntro(),
+            child: LayoutBuilder(
+              builder: (context, constraints) => Center(
+                child: SingleChildScrollView(
+                  padding: AppPaddings.horizontalXL,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: AppSizes.authMaxWidth,
+                      minHeight: math.min(
+                        constraints.maxHeight,
+                        AppSizes.welcomeMaxHeight,
                       ),
-                      FadeSlideIn(
-                        delay: AppDurations.staggerStep * 2,
-                        child: const _WelcomeFeatures(),
-                      ),
-                      FadeSlideIn(
-                        delay: AppDurations.staggerStep * 2,
-                        child: const _WelcomeActions(),
-                      ),
-                    ],
+                    ),
+                    child: const _WelcomeSections(),
                   ),
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+final class _WelcomeSections extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: AppPaddings.verticalM,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        spacing: AppSizes.l,
+        children: [
+          const FadeSlideIn(child: _WelcomeIntro()),
+          const FadeSlideIn(
+            delay: AppDurations.staggerStep,
+            child: WelcomePreview(),
+          ),
+          FadeSlideIn(
+            delay: AppDurations.staggerStep * 2,
+            child: const _WelcomeActions(),
+          ),
+        ],
       ),
     );
   }
@@ -83,6 +100,8 @@ final class _WelcomeIntro extends StatelessWidget {
     return Column(
       spacing: AppSizes.xs,
       children: [
+        const BrandMark(size: AppSizes.boxM, animated: true),
+        const SizedBox(height: AppSizes.xxs),
         Text(AppConstants.appName, style: context.textTheme.headlineMedium),
         Text(
           LocaleKeys.welcome_tagline.tr(),
@@ -90,34 +109,6 @@ final class _WelcomeIntro extends StatelessWidget {
           style: context.textTheme.bodyLarge?.copyWith(
             color: AppColors.textSecondary,
           ),
-        ),
-      ],
-    );
-  }
-}
-
-final class _WelcomeFeatures extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: AppSizes.s,
-      children: [
-        WelcomeFeatureRow(
-          icon: AppIcons.mic,
-          text: LocaleKeys.welcome_featureScenarios.tr(),
-          color: AppColors.cyan,
-        ),
-        WelcomeFeatureRow(
-          icon: AppIcons.feedback,
-          text: LocaleKeys.welcome_featureFeedback.tr(),
-          color: AppColors.violet,
-        ),
-        WelcomeFeatureRow(
-          icon: AppIcons.streak,
-          text: LocaleKeys.welcome_featureStreak.tr(),
-          color: AppColors.pink,
         ),
       ],
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:speakdaily/features/conversation/widget/assistant_avatar.dart';
 import 'package:speakdaily/product/components/animation/fade_slide_in.dart';
+import 'package:speakdaily/product/components/chat/assistant_avatar.dart';
 import 'package:speakdaily/product/utils/constants/app_colors.dart';
 import 'package:speakdaily/product/utils/constants/app_gradients.dart';
 import 'package:speakdaily/product/utils/constants/app_paddings.dart';
