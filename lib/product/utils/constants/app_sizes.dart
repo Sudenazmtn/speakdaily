@@ -33,5 +33,6 @@ final class AppSizes {
   static const sheetHandleWidth = 40.0;
   static const bubbleTail = 4.0;
   static const authMaxWidth = 440.0;
+  static const splashMark = 144.0;
   static const dividerThickness = 1.0;
 }

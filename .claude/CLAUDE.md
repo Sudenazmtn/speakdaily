@@ -26,6 +26,7 @@ lib/
 ├── app.dart                       # MaterialApp.router (tema, router, localization)
 ├── main.dart                      # Bootstrap: Firebase, DI, EasyLocalization, hata handler'ları
 ├── features/
+│   ├── splash/                    # Açılış ekranı (servisler hazırlanırken)
 │   ├── auth/                      # Karşılama, giriş, kayıt, şifre sıfırlama, global AuthCubit
 │   ├── account/                   # Hesap: misafirden hesaba geçiş, çıkış
 │   ├── home/                      # Ana sayfa: günlük hedef, seri, senaryolar

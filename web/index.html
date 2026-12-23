@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,21 +18,68 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Yapay zekâ ile sesli İngilizce konuşma pratiği.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="speakdaily">
+  <meta name="apple-mobile-web-app-title" content="SpeakDaily">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>speakdaily</title>
+  <title>SpeakDaily</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A26">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0A0A26; }
+    #splash {
+      position: fixed; inset: 0; z-index: 1;
+      display: grid; place-items: center;
+      background: linear-gradient(#13134A, #0A0A26 45%, #06061A);
+      transition: opacity .35s ease-out; pointer-events: none;
+    }
+    #splash.done { opacity: 0; }
+    #splash svg { width: 144px; height: 144px; overflow: visible; }
+    #splash rect {
+      fill: #fff; transform-box: fill-box; transform-origin: center;
+      animation: voice 1.2s ease-in-out infinite alternate;
+    }
+    #splash rect:nth-of-type(2) { animation-delay: -.9s; }
+    #splash rect:nth-of-type(3) { animation-delay: -.4s; }
+    #splash rect:nth-of-type(4) { animation-delay: -1.5s; }
+    #splash rect:nth-of-type(5) { animation-delay: -.7s; }
+    @keyframes voice { from { transform: scaleY(.55); } to { transform: scaleY(1.1); } }
+    @media (prefers-reduced-motion: reduce) { #splash rect { animation: none; } }
+  </style>
 </head>
 <body>
+  <div id="splash" role="img" aria-label="SpeakDaily">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="mark" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7C5CFF"/>
+          <stop offset="1" stop-color="#3D8BFF"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#mark)" d="M9.6,61.7A43,43 0,1 1,35.3 87.4Q24,94 11,94Q16,82 9.6,61.7Z"/>
+      <rect x="22.75" y="40.0" width="6.5" height="14" rx="3.25"/>
+      <rect x="34.75" y="32.0" width="6.5" height="30" rx="3.25"/>
+      <rect x="46.75" y="24.0" width="6.5" height="46" rx="3.25"/>
+      <rect x="58.75" y="34.0" width="6.5" height="26" rx="3.25"/>
+      <rect x="70.75" y="41.0" width="6.5" height="12" rx="3.25"/>
+    </svg>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('done');
+      setTimeout(function () { splash.remove(); }, 400);
+    }, { once: true });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

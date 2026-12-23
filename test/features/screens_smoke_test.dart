@@ -19,6 +19,7 @@ import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
 import 'package:speakdaily/features/session_report/view/session_report_view.dart';
+import 'package:speakdaily/features/splash/view/splash_view.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
@@ -249,7 +250,12 @@ void main() {
   testWidgets('auth screens render on a phone without overflow', (
     tester,
   ) async {
-    for (final screen in const [WelcomeView(), LoginView(), RegisterView()]) {
+    for (final screen in const [
+      SplashView(),
+      WelcomeView(),
+      LoginView(),
+      RegisterView(),
+    ]) {
       await pumpScreen(tester, screen);
       expect(tester.takeException(), isNull, reason: '${screen.runtimeType}');
     }
