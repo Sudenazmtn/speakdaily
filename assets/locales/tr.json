@@ -52,6 +52,7 @@
   "errors_aiUnavailable": "Konuşma partnerine şu an ulaşılamıyor. Tekrar dene.",
   "errors_aiNotConfigured": "AI servisi yapılandırılmamış. Firebase AI Logic ayarlarını kontrol et.",
   "errors_speechUnavailable": "Bu cihazda konuşma tanıma kullanılamıyor. Klavyeyle yazabilirsin.",
+  "errors_microphoneUnavailable": "Mikrofona ulaşılamıyor. İzin ver ya da klavyeyle yaz.",
   "errors_emptyReply": "Konuşma partneri boş cevap verdi. Tekrar dene.",
   "errors_invalidInput": "Bu mesaj gönderilemedi.",
   "errors_notFound": "Aradığın içerik bulunamadı.",

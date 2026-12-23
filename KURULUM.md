@@ -74,6 +74,8 @@ Web release derlemesi reCAPTCHA anahtarı olmadan canlı moda geçmez. Release d
 
 ## Notlar
 
+- **Seslendirme:** AI cevapları Gemini TTS ile seslendirilir. Ücretsiz (Spark) planda TTS kotası dakikada birkaç istekle sınırlıdır; kota dolunca uygulama cihaz sesine düşer. Gerçek kullanıcılara açmadan önce projeyi **Blaze** planına geçir.
+
 - Uygulamada **Gemini API anahtarı yok**. Erişim Firebase AI Logic proxy'si ve App Check ile korunur. `firebase_options.dart` içindeki Firebase anahtarı bir şifre değil, proje kimliğidir. Google Cloud Console'da bu anahtarı paket adı / alan adıyla sınırlamak iyi olur.
 - iOS: Firebase SDK güncel sürümlerde iOS 15+ ister. Gerekirse `ios/Podfile` içinde `platform :ios, '15.0'` ayarla.
 - Oturum sınırı (20 tur), metin uzunluğu ve günlük hedef `lib/product/utils/constants/app_constants.dart` içinde.

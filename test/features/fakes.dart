@@ -6,6 +6,7 @@ import 'package:speakdaily/product/models/session_feedback_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
+import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
 final class FakeConversationAi implements ConversationAiService {
   Exception? sendTurnError;
@@ -35,18 +36,16 @@ final class FakeConversationAi implements ConversationAiService {
 final class FakeSpeechService implements SpeechService {
   new({this.available = true});
 
-  final bool available;
+  bool available;
   final ValueNotifier<double> _level = ValueNotifier(0);
   final List<String> spoken = [];
   SpeechResultCallback? _onResult;
   VoidCallback? _onDone;
+  ValueChanged<ConversationError>? _onError;
   int stopAllCount = 0;
 
   @override
   ValueListenable<double> get soundLevel => _level;
-
-  @override
-  bool get isRecognitionAvailable => available;
 
   @override
   Future<bool> initialize() async => available;
@@ -55,15 +54,22 @@ final class FakeSpeechService implements SpeechService {
   Future<void> listen({
     required SpeechResultCallback onResult,
     required VoidCallback onDone,
+    required ValueChanged<ConversationError> onError,
   }) async {
+    if (!available) {
+      throw const ConversationException(ConversationError.speechUnavailable);
+    }
     _onResult = onResult;
     _onDone = onDone;
+    _onError = onError;
   }
 
   void emitResult(String text, {required bool isFinal}) =>
       _onResult?.call(text, isFinal: isFinal);
 
   void emitDone() => _onDone?.call();
+
+  void emitError(ConversationError error) => _onError?.call(error);
 
   @override
   Future<void> stopListening() async {}

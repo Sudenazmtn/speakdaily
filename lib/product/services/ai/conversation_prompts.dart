@@ -32,6 +32,10 @@ You are an English teacher reviewing a speaking practice transcript.
       'Learner level: ${scenario.level.label}.\n'
       'Open the conversation in character with one short, natural question.';
 
+  static String speech(String text) =>
+      'Read aloud in a warm, friendly, natural American English accent, '
+      'at a calm and clear pace for a language learner: $text';
+
   static String transcript(List<ChatTurnModel> turns) {
     final lines = turns
         .map((turn) => '${turn.isUser ? 'Learner' : 'Partner'}: ${turn.text}')

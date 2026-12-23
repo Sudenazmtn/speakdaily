@@ -5,6 +5,8 @@ import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/ai/demo_conversation_ai_service.dart';
 import 'package:speakdaily/product/services/ai/gemini_conversation_ai_service.dart';
+import 'package:speakdaily/product/services/ai/gemini_voice_service.dart';
+import 'package:speakdaily/product/services/ai/voice_service.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/services/auth/firebase_auth_service.dart';
 import 'package:speakdaily/product/services/auth/local_auth_service.dart';
@@ -25,7 +27,10 @@ void registerServices(GetIt getIt, AppRuntime runtime) {
   getIt
     ..registerSingleton<AppRuntime>(runtime)
     ..registerLazySingleton<SpeechService>(
-      () => DeviceSpeechService(getIt<ErrorReporter>()),
+      () => DeviceSpeechService(
+        getIt<ErrorReporter>(),
+        voice: _cloudVoice(getIt),
+      ),
     );
 
   if (runtime.isDemo) {
@@ -69,5 +74,14 @@ void _registerLive(GetIt getIt) {
         getIt<RemoteConfigService>().modelSettings,
         getIt<ErrorReporter>(),
       ),
+    )
+    ..registerLazySingleton<VoiceService>(
+      () => GeminiVoiceService(getIt<RemoteConfigService>().modelSettings),
     );
+}
+
+VoiceService? _cloudVoice(GetIt getIt) {
+  if (!getIt.isRegistered<VoiceService>()) return null;
+  final settings = getIt<RemoteConfigService>().modelSettings;
+  return settings.usesCloudVoice ? getIt<VoiceService>() : null;
 }

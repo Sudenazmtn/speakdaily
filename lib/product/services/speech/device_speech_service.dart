@@ -1,39 +1,53 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:speakdaily/product/services/ai/voice_service.dart';
+import 'package:speakdaily/product/services/speech/pcm_audio_player.dart';
 import 'package:speakdaily/product/services/speech/sound_level_normalizer.dart';
+import 'package:speakdaily/product/services/speech/speech_error_mapper.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
+import 'package:speakdaily/product/services/speech/voice_player.dart';
 import 'package:speakdaily/product/services/speech/voice_selector.dart';
 import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/constants/app_durations.dart';
+import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 final class DeviceSpeechService implements SpeechService {
-  new(this._reporter);
+  new(this._reporter, {this._voice, VoicePlayer? player})
+    : _player = player ?? PcmAudioPlayer();
 
   final ErrorReporter _reporter;
+  final VoiceService? _voice;
+  final VoicePlayer _player;
   final SpeechToText _recognizer = SpeechToText();
   final FlutterTts _tts = FlutterTts();
   final ValueNotifier<double> _soundLevel = ValueNotifier(0);
   final SoundLevelNormalizer _normalizer = SoundLevelNormalizer();
 
   Future<bool>? _initialization;
-  bool _recognitionReady = false;
   VoidCallback? _onDone;
+  ValueChanged<ConversationError>? _onError;
+  int _speechId = 0;
 
   @override
   ValueListenable<double> get soundLevel => _soundLevel;
 
   @override
-  bool get isRecognitionAvailable => _recognitionReady;
-
-  @override
-  Future<bool> initialize() => _initialization ??= _initialize();
+  Future<bool> initialize() async {
+    var ready = false;
+    try {
+      return ready = await (_initialization ??= _initialize());
+    } finally {
+      if (!ready) _initialization = null;
+    }
+  }
 
   Future<bool> _initialize() async {
-    _recognitionReady = await _recognizer.initialize(
+    final ready = await _recognizer.initialize(
       onStatus: _handleStatus,
-      onError: (_) => _finishListening(),
+      onError: _handleError,
     );
     await _tts.setLanguage(AppConstants.ttsLanguage);
     await _selectBestVoice();
@@ -42,16 +56,25 @@ final class DeviceSpeechService implements SpeechService {
     );
     await _tts.setPitch(AppConstants.ttsPitch);
     await _tts.awaitSpeakCompletion(true);
-    return _recognitionReady;
+    return ready;
   }
 
   @override
   Future<void> listen({
     required SpeechResultCallback onResult,
     required VoidCallback onDone,
+    required ValueChanged<ConversationError> onError,
   }) async {
-    await _tts.stop();
+    await _stopVoices();
+    if (!await initialize()) {
+      throw ConversationException(
+        await _recognizer.hasPermission
+            ? ConversationError.speechUnavailable
+            : ConversationError.microphoneUnavailable,
+      );
+    }
     _onDone = onDone;
+    _onError = onError;
     _soundLevel.value = 0;
     await _recognizer.listen(
       onResult: (result) =>
@@ -77,20 +100,43 @@ final class DeviceSpeechService implements SpeechService {
   @override
   Future<void> speak(String text) async {
     if (_recognizer.isListening) await _recognizer.stop();
-    await _tts.stop();
+    await _stopVoices();
+    final speechId = _speechId;
+    if (await _speakWithCloudVoice(text) || speechId != _speechId) return;
     await _tts.speak(text);
   }
 
   @override
-  Future<void> stopSpeaking() async {
-    await _tts.stop();
-  }
+  Future<void> stopSpeaking() => _stopVoices();
 
   @override
   Future<void> stopAll() async {
     _onDone = null;
+    _onError = null;
     _soundLevel.value = 0;
     await _recognizer.cancel();
+    await _stopVoices();
+  }
+
+  Future<bool> _speakWithCloudVoice(String text) async {
+    final voice = _voice;
+    if (voice == null) return false;
+    var started = false;
+    try {
+      await _player.play(
+        voice.synthesize(text).timeout(AppDurations.voiceChunkTimeout),
+        onStart: () => started = true,
+      );
+      return true;
+    } on Object catch (e, st) {
+      _reporter.recordError(e, st, reason: 'Speech.cloudVoice');
+      return started;
+    }
+  }
+
+  Future<void> _stopVoices() async {
+    _speechId++;
+    await _player.stop();
     await _tts.stop();
   }
 
@@ -117,9 +163,18 @@ final class DeviceSpeechService implements SpeechService {
     if (status == SpeechToText.doneStatus) _finishListening();
   }
 
+  void _handleError(SpeechRecognitionError error) {
+    final cause = SpeechErrorMapper.fromCode(error.errorMsg);
+    final onError = _onError;
+    if (cause != null) _onDone = null;
+    _finishListening();
+    if (cause != null) onError?.call(cause);
+  }
+
   void _finishListening() {
     final onDone = _onDone;
     _onDone = null;
+    _onError = null;
     _soundLevel.value = 0;
     onDone?.call();
   }

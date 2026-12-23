@@ -4,6 +4,7 @@ enum ConversationError {
   invalidInput,
   emptyReply,
   speechUnavailable,
+  microphoneUnavailable,
 }
 
 final class ConversationException implements Exception {

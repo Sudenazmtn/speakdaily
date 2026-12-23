@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
 typedef SpeechResultCallback = void Function(
   String text, {
@@ -8,13 +9,12 @@ typedef SpeechResultCallback = void Function(
 abstract interface class SpeechService {
   ValueListenable<double> get soundLevel;
 
-  bool get isRecognitionAvailable;
-
   Future<bool> initialize();
 
   Future<void> listen({
     required SpeechResultCallback onResult,
     required VoidCallback onDone,
+    required ValueChanged<ConversationError> onError,
   });
 
   Future<void> stopListening();

@@ -56,6 +56,7 @@ abstract class LocaleKeys {
   static const errors_aiUnavailable = 'errors_aiUnavailable';
   static const errors_aiNotConfigured = 'errors_aiNotConfigured';
   static const errors_speechUnavailable = 'errors_speechUnavailable';
+  static const errors_microphoneUnavailable = 'errors_microphoneUnavailable';
   static const errors_emptyReply = 'errors_emptyReply';
   static const errors_invalidInput = 'errors_invalidInput';
   static const errors_notFound = 'errors_notFound';
