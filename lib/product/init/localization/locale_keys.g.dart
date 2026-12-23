@@ -44,6 +44,11 @@ abstract class LocaleKeys {
   static const conversation_micStop = 'conversation_micStop';
   static const conversation_micInterrupt = 'conversation_micInterrupt';
   static const conversation_endSession = 'conversation_endSession';
+  static const conversation_leaveTitle = 'conversation_leaveTitle';
+  static const conversation_leaveBody = 'conversation_leaveBody';
+  static const conversation_leaveFinish = 'conversation_leaveFinish';
+  static const conversation_leaveConfirm = 'conversation_leaveConfirm';
+  static const conversation_leaveStay = 'conversation_leaveStay';
   static const report_title = 'report_title';
   static const report_grammar = 'report_grammar';
   static const report_alternatives = 'report_alternatives';

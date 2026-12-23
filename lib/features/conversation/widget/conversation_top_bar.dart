@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_cubit.dart';
 import 'package:speakdaily/features/conversation/cubit/conversation_state.dart';
 import 'package:speakdaily/product/components/widgets/scenario_icon.dart';
@@ -27,7 +26,7 @@ final class ConversationTopBar extends StatelessWidget {
         spacing: AppSizes.xs,
         children: [
           IconButton(
-            onPressed: () => context.pop(false),
+            onPressed: () => Navigator.maybePop(context, false),
             icon: const Icon(AppIcons.back),
           ),
           if (scenario != null) ...[

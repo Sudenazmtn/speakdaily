@@ -36,6 +36,8 @@ abstract class ConversationState with _$ConversationState {
       !reportStatus.isLoading &&
       !reportStatus.isSuccess;
 
+  bool get hasUnsavedProgress => userTurnCount > 0 && !reportStatus.isSuccess;
+
   bool get acceptsInput =>
       status.isSuccess &&
       reportStatus.isInitial &&

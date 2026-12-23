@@ -91,6 +91,7 @@ Kurallar:
 - **Başarısız tur silinmez:** kullanıcının turu listede kalır, metin `pendingRetryText`'te tutulur; `retry()` yeniden konuşturmadan aynı metni gönderir.
 - Kullanıcı metni `AppConstants.maxUserTextLength` ile kırpılır; tur sayısı `AppConstants.maxUserTurnsPerSession`'a ulaşınca oturum otomatik biter.
 - Kayıt işleri cubit'ten ayrı `ConversationRecorder`'dadır (`lib/features/conversation/cubit/conversation_recorder.dart`). Oturumun açılması ve turlar Firestore'a **best-effort** yazılır (beklenmez, hata raporlanır, akış durmaz). Oturumun tamamlanması ve ilerleme kaydı (`complete`) ise `await` edilir; kayıt başarısızsa rapor yine gösterilir, `saveStatus` başarısız olur ve `AppSnackBar.error` ile bildirilir.
+- Konuşma başladıktan sonra geri çıkmak onay ister (`LeaveSessionSheet`: bitir ve raporu gör / kaydetmeden çık / devam et); `PopScope` sistem geri tuşunu da kapsar. Rapor hazır olunca açık onay sheet'i kapatılır.
 - Kullanıcı hiç konuşmadan bitirirse rapor istenmez, ekran `pop(false)` ile kapanır.
 
 ## 20.6 Maliyet ve Kota
