@@ -32,6 +32,8 @@ abstract final class ErrorMessageMapper {
     ConversationError.invalidInput => LocaleKeys.errors_invalidInput,
     ConversationError.emptyReply => LocaleKeys.errors_emptyReply,
     ConversationError.speechUnavailable => LocaleKeys.errors_speechUnavailable,
+    ConversationError.microphoneUnavailable =>
+      LocaleKeys.errors_microphoneUnavailable,
   };
 
   static String _fromAuthError(AuthError error) => switch (error) {

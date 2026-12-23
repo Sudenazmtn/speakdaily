@@ -17,7 +17,6 @@ abstract class ConversationState with _$ConversationState {
     @Default(ViewStatus.initial) ViewStatus saveStatus,
     @Default(<ChatTurnModel>[]) List<ChatTurnModel> turns,
     @Default('') String partialTranscript,
-    @Default(false) bool speechAvailable,
     ScenarioModel? scenario,
     SessionFeedbackModel? feedback,
     String? pendingRetryText,
@@ -36,6 +35,8 @@ abstract class ConversationState with _$ConversationState {
       userTurnCount > 0 &&
       !reportStatus.isLoading &&
       !reportStatus.isSuccess;
+
+  bool get hasUnsavedProgress => userTurnCount > 0 && !reportStatus.isSuccess;
 
   bool get acceptsInput =>
       status.isSuccess &&

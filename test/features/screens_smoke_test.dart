@@ -13,13 +13,16 @@ import 'package:speakdaily/features/auth/view/register_view.dart';
 import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
 import 'package:speakdaily/features/conversation/widget/chat_bubble.dart';
+import 'package:speakdaily/features/conversation/widget/leave_session_sheet.dart';
 import 'package:speakdaily/features/conversation/widget/text_reply_bar.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
+import 'package:speakdaily/features/session_report/view/session_report_view.dart';
 import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
+import 'package:speakdaily/product/init/router/app_routes.dart';
 import 'package:speakdaily/product/init/theme/app_theme.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
@@ -98,7 +101,10 @@ void main() {
               supportedLocales: context.supportedLocales,
               localizationsDelegates: context.localizationDelegates,
               routerConfig: GoRouter(
-                routes: [GoRoute(path: '/', builder: (_, _) => screen)],
+                routes: [
+                  GoRoute(path: '/', builder: (_, _) => screen),
+                  $conversationRoute,
+                ],
               ),
             ),
           ),
@@ -145,13 +151,88 @@ void main() {
     expect(find.text(FakeConversationAi.reply), findsOneWidget);
   });
 
+  Future<void> openConversation(
+    WidgetTester tester, {
+    required bool withTurn,
+  }) async {
+    await pumpScreen(tester, const HomeView());
+    const ConversationRoute('cafe')
+        .push<bool>(
+          tester.element(find.byType(DailyGoalCard)),
+        )
+        .ignore();
+    await tester.pump();
+    await tester.pump(settle);
+    if (!withTurn) return;
+    await tester.tap(find.byIcon(AppIcons.keyboard));
+    await tester.pump(settle);
+    await tester.enterText(find.byType(TextField), 'A latte, please');
+    await tester.tap(find.byIcon(AppIcons.send));
+    await tester.pump(settle);
+  }
+
+  Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
+    await tester.tap(finder);
+    await tester.pump();
+    await tester.pump(settle);
+    await tester.pump(settle);
+  }
+
+  testWidgets('back leaves at once before the learner speaks', (tester) async {
+    await openConversation(tester, withTurn: false);
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+
+    expect(find.byType(LeaveSessionSheet), findsNothing);
+    expect(find.byType(ConversationView), findsNothing);
+  });
+
+  testWidgets('back asks before losing a started conversation', (tester) async {
+    await openConversation(tester, withTurn: true);
+
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+    expect(find.byType(LeaveSessionSheet), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tapAndSettle(tester, find.byType(TextButton).last);
+    expect(find.byType(LeaveSessionSheet), findsNothing);
+    expect(find.byType(ConversationView), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(settle);
+    expect(find.byType(LeaveSessionSheet), findsOneWidget);
+
+    await tapAndSettle(tester, find.byType(AppButton).last);
+    expect(find.byType(ConversationView), findsNothing);
+    expect(find.byType(DailyGoalCard), findsOneWidget);
+  });
+
+  testWidgets('finishing from the leave sheet opens the report', (
+    tester,
+  ) async {
+    await openConversation(tester, withTurn: true);
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+    await tapAndSettle(
+      tester,
+      find
+          .descendant(
+            of: find.byType(LeaveSessionSheet),
+            matching: find.byType(AppButton),
+          )
+          .first,
+    );
+
+    expect(find.byType(LeaveSessionSheet), findsNothing);
+    expect(find.byType(SessionReportView), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('home reloads progress when the signed-in user changes', (
     tester,
   ) async {
     final progress = CountingProgressService();
-    getIt
-      ..unregister<ProgressService>()
-      ..registerSingleton<ProgressService>(progress);
+    await getIt.unregister<ProgressService>();
+    getIt.registerSingleton<ProgressService>(progress);
     final auth = getIt<AuthService>();
     await auth.continueAsGuest();
     await pumpScreen(tester, const HomeView());

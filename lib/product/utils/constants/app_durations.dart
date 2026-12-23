@@ -19,6 +19,9 @@ final class AppDurations {
   static const authReadyTimeout = Duration(seconds: 5);
   static const heroPulse = Duration(milliseconds: 2400);
   static const speechPause = Duration(seconds: 3);
+  static const chatReplyTimeout = Duration(seconds: 10);
+  static const feedbackTimeout = Duration(seconds: 30);
+  static const voiceChunkTimeout = Duration(seconds: 8);
   static const ttsVoiceLoadRetry = Duration(milliseconds: 250);
   static const speechListenLimit = Duration(seconds: 45);
   static const demoReplyLatency = Duration(milliseconds: 900);

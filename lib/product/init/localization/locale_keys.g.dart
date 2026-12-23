@@ -44,6 +44,11 @@ abstract class LocaleKeys {
   static const conversation_micStop = 'conversation_micStop';
   static const conversation_micInterrupt = 'conversation_micInterrupt';
   static const conversation_endSession = 'conversation_endSession';
+  static const conversation_leaveTitle = 'conversation_leaveTitle';
+  static const conversation_leaveBody = 'conversation_leaveBody';
+  static const conversation_leaveFinish = 'conversation_leaveFinish';
+  static const conversation_leaveConfirm = 'conversation_leaveConfirm';
+  static const conversation_leaveStay = 'conversation_leaveStay';
   static const report_title = 'report_title';
   static const report_grammar = 'report_grammar';
   static const report_alternatives = 'report_alternatives';
@@ -56,6 +61,7 @@ abstract class LocaleKeys {
   static const errors_aiUnavailable = 'errors_aiUnavailable';
   static const errors_aiNotConfigured = 'errors_aiNotConfigured';
   static const errors_speechUnavailable = 'errors_speechUnavailable';
+  static const errors_microphoneUnavailable = 'errors_microphoneUnavailable';
   static const errors_emptyReply = 'errors_emptyReply';
   static const errors_invalidInput = 'errors_invalidInput';
   static const errors_notFound = 'errors_notFound';

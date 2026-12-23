@@ -29,7 +29,7 @@ final class ConversationErrorBar extends StatelessWidget {
           : Container(
               key: ValueKey(message),
               margin: AppPaddings.horizontalM + AppPaddings.topXS,
-              padding: AppPaddings.leftM,
+              padding: AppPaddings.leftM + AppPaddings.verticalXS,
               decoration: BoxDecoration(
                 color: AppColors.red.o12,
                 borderRadius: AppRadius.allS,

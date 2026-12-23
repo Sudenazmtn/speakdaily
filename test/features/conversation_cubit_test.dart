@@ -12,6 +12,7 @@ import 'package:speakdaily/product/utils/enums/conversation_phase.dart';
 import 'package:speakdaily/product/utils/enums/demo_reason.dart';
 import 'package:speakdaily/product/utils/enums/view_status.dart';
 import 'package:speakdaily/product/utils/error/console_error_reporter.dart';
+import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 import 'package:speakdaily/product/utils/error/error_reporter.dart';
 
 import 'fakes.dart';
@@ -117,6 +118,34 @@ void main() {
 
     expect(cubit.state.phase, ConversationPhase.idle);
     expect(cubit.state.errorMessage, isNotNull);
+    await cubit.close();
+  });
+
+  test('blocked microphone shows an error and retry listens again', () async {
+    final cubit = ConversationCubit('cafe');
+    await cubit.start();
+    await cubit.onMicPressed();
+    speech.emitError(ConversationError.microphoneUnavailable);
+
+    expect(cubit.state.phase, ConversationPhase.idle);
+    expect(cubit.state.errorMessage, isNotNull);
+    expect(ai.sentTurns, isEmpty);
+
+    await cubit.retry();
+
+    expect(cubit.state.phase, ConversationPhase.listening);
+    expect(cubit.state.errorMessage, isNull);
+    await cubit.close();
+  });
+
+  test('mic works once speech recognition becomes available', () async {
+    await register(speechAvailable: false);
+    final cubit = ConversationCubit('cafe');
+    await cubit.start();
+    speech.available = true;
+    await cubit.onMicPressed();
+
+    expect(cubit.state.phase, ConversationPhase.listening);
     await cubit.close();
   });
 

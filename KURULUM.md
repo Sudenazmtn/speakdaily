@@ -29,9 +29,12 @@ firebase deploy --only remoteconfig         # remoteconfig.template.json
 
   | Parametre | Varsayılan |
   |---|---|
-  | `gemini_chat_model` | `gemini-3.5-flash` |
-  | `gemini_feedback_model` | `gemini-3.5-flash` |
+  | `gemini_chat_model` | `gemini-3.5-flash-lite` |
+  | `gemini_feedback_model` | `gemini-3.5-flash-lite` |
+  | `gemini_fallback_model` | `gemini-3.5-flash` (ana model cevap vermezse; ana modelle aynıysa diğer model yedek olur) |
   | `gemini_chat_thinking_level` | `low` |
+  | `gemini_tts_model` | `gemini-3.1-flash-tts-preview` (`device` yazılırsa cihaz sesi) |
+  | `gemini_tts_voice` | `Kore` |
 
 - **Firestore** veritabanı `(default)`, konum `nam5`.
 - **Android debug SHA-1 / SHA-256** parmak izleri Android uygulamasına eklendi. Release imzası oluşturunca onunkini de ekle:
@@ -70,6 +73,8 @@ flutter build apk
 Web release derlemesi reCAPTCHA anahtarı olmadan canlı moda geçmez. Release derlemede debug token kullanılmaz; Play Integrity / App Attest / reCAPTCHA devreye girer.
 
 ## Notlar
+
+- **Seslendirme:** AI cevapları Gemini TTS ile seslendirilir. Ücretsiz (Spark) planda TTS kotası dakikada birkaç istekle sınırlıdır; kota dolunca uygulama cihaz sesine düşer. Gerçek kullanıcılara açmadan önce projeyi **Blaze** planına geçir.
 
 - Uygulamada **Gemini API anahtarı yok**. Erişim Firebase AI Logic proxy'si ve App Check ile korunur. `firebase_options.dart` içindeki Firebase anahtarı bir şifre değil, proje kimliğidir. Google Cloud Console'da bu anahtarı paket adı / alan adıyla sınırlamak iyi olur.
 - iOS: Firebase SDK güncel sürümlerde iOS 15+ ister. Gerekirse `ios/Podfile` içinde `platform :ios, '15.0'` ayarla.

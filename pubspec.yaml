@@ -33,6 +33,7 @@ dependencies:
   flutter_tts: ^4.2.5
   collection: ^1.19.1
   google_sign_in: ^7.2.0
+  flutter_soloud: ^5.5.2
 
 dev_dependencies:
   flutter_test:

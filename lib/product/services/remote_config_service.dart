@@ -48,9 +48,12 @@ final class RemoteConfigService {
     return ModelSettingsModel(
       chatModel: read(RemoteConfigKey.chatModel),
       feedbackModel: read(RemoteConfigKey.feedbackModel),
+      fallbackModel: read(RemoteConfigKey.fallbackModel),
       chatThinkingLevel: ModelSettingsModel.parseThinkingLevel(
         read(RemoteConfigKey.chatThinkingLevel),
       ),
+      voiceModel: read(RemoteConfigKey.voiceModel),
+      voiceName: read(RemoteConfigKey.voiceName),
     );
   }
 }

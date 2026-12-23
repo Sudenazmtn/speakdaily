@@ -44,17 +44,12 @@ final class ConversationCubit extends Cubit<ConversationState> {
         errorMessage: null,
       ),
     );
-    final speechAvailable = await _initializeSpeech();
+    await _initializeSpeech();
     _recorder.open(scenario);
     try {
       final opener = await _ai.startScenario(scenario);
       if (isClosed) return;
-      emit(
-        state.copyWith(
-          status: ViewStatus.success,
-          speechAvailable: speechAvailable,
-        ),
-      );
+      emit(state.copyWith(status: ViewStatus.success));
       await _receiveReply(opener);
     } on Object catch (e, st) {
       _fail(e, st, 'Conversation.start', status: ViewStatus.failure);
@@ -96,6 +91,8 @@ final class ConversationCubit extends Cubit<ConversationState> {
       await finish();
     } else if (state.status.isFailure) {
       await start();
+    } else {
+      await onMicPressed();
     }
   }
 
@@ -128,20 +125,15 @@ final class ConversationCubit extends Cubit<ConversationState> {
     await _saveCompletion();
   }
 
-  Future<bool> _initializeSpeech() async {
+  Future<void> _initializeSpeech() async {
     try {
-      return await _speech.initialize();
+      await _speech.initialize();
     } on Object catch (e, st) {
       DIManager.errorReporter.recordError(e, st, reason: 'Conversation.speech');
-      return false;
     }
   }
 
   Future<void> _startListening() async {
-    if (!state.speechAvailable) {
-      _emitError(ConversationError.speechUnavailable);
-      return;
-    }
     _resultSubmitted = false;
     emit(
       state.copyWith(
@@ -150,7 +142,11 @@ final class ConversationCubit extends Cubit<ConversationState> {
         errorMessage: null,
       ),
     );
-    await _speech.listen(onResult: _onSpeechResult, onDone: _onSpeechDone);
+    await _speech.listen(
+      onResult: _onSpeechResult,
+      onDone: _onSpeechDone,
+      onError: _onSpeechError,
+    );
   }
 
   void _onSpeechResult(String text, {required bool isFinal}) {
@@ -165,6 +161,12 @@ final class ConversationCubit extends Cubit<ConversationState> {
     if (isClosed || !state.phase.isListening || _resultSubmitted) return;
     _resultSubmitted = true;
     _submit(state.partialTranscript).ignore();
+  }
+
+  void _onSpeechError(ConversationError error) {
+    if (isClosed || !state.phase.isListening || _resultSubmitted) return;
+    _resultSubmitted = true;
+    _emitError(error);
   }
 
   Future<void> _submit(String raw) async {
@@ -260,6 +262,8 @@ final class ConversationCubit extends Cubit<ConversationState> {
   void _emitError(ConversationError error, {ViewStatus? status}) => emit(
     state.copyWith(
       status: status ?? state.status,
+      phase: ConversationPhase.idle,
+      partialTranscript: '',
       errorMessage: ErrorMessageMapper.fromException(
         ConversationException(error),
       ),

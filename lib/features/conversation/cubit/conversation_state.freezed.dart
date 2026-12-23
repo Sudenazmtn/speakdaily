@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ConversationState {
 
- ViewStatus get status; ConversationPhase get phase; ViewStatus get reportStatus; ViewStatus get saveStatus; List<ChatTurnModel> get turns; String get partialTranscript; bool get speechAvailable; ScenarioModel? get scenario; SessionFeedbackModel? get feedback; String? get pendingRetryText; String? get errorMessage;
+ ViewStatus get status; ConversationPhase get phase; ViewStatus get reportStatus; ViewStatus get saveStatus; List<ChatTurnModel> get turns; String get partialTranscript; ScenarioModel? get scenario; SessionFeedbackModel? get feedback; String? get pendingRetryText; String? get errorMessage;
 /// Create a copy of ConversationState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ConversationStateCopyWith<ConversationState> get copyWith => _$ConversationStat
 @override
 bool operator ==(Object other) {
   final _this = this as ConversationState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversationState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.reportStatus, _this.reportStatus) || other.reportStatus == _this.reportStatus)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&(identical(other.partialTranscript, _this.partialTranscript) || other.partialTranscript == _this.partialTranscript)&&(identical(other.speechAvailable, _this.speechAvailable) || other.speechAvailable == _this.speechAvailable)&&(identical(other.scenario, _this.scenario) || other.scenario == _this.scenario)&&(identical(other.feedback, _this.feedback) || other.feedback == _this.feedback)&&(identical(other.pendingRetryText, _this.pendingRetryText) || other.pendingRetryText == _this.pendingRetryText)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversationState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.reportStatus, _this.reportStatus) || other.reportStatus == _this.reportStatus)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&(identical(other.partialTranscript, _this.partialTranscript) || other.partialTranscript == _this.partialTranscript)&&(identical(other.scenario, _this.scenario) || other.scenario == _this.scenario)&&(identical(other.feedback, _this.feedback) || other.feedback == _this.feedback)&&(identical(other.pendingRetryText, _this.pendingRetryText) || other.pendingRetryText == _this.pendingRetryText)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ConversationState;
-  return Object.hash(runtimeType,_this.status,_this.phase,_this.reportStatus,_this.saveStatus,const DeepCollectionEquality().hash(_this.turns),_this.partialTranscript,_this.speechAvailable,_this.scenario,_this.feedback,_this.pendingRetryText,_this.errorMessage);
+  return Object.hash(runtimeType,_this.status,_this.phase,_this.reportStatus,_this.saveStatus,const DeepCollectionEquality().hash(_this.turns),_this.partialTranscript,_this.scenario,_this.feedback,_this.pendingRetryText,_this.errorMessage);
 }
 
 @override
 String toString() {
   final _this = this as ConversationState;
-  return 'ConversationState(status: ${_this.status}, phase: ${_this.phase}, reportStatus: ${_this.reportStatus}, saveStatus: ${_this.saveStatus}, turns: ${_this.turns}, partialTranscript: ${_this.partialTranscript}, speechAvailable: ${_this.speechAvailable}, scenario: ${_this.scenario}, feedback: ${_this.feedback}, pendingRetryText: ${_this.pendingRetryText}, errorMessage: ${_this.errorMessage})';
+  return 'ConversationState(status: ${_this.status}, phase: ${_this.phase}, reportStatus: ${_this.reportStatus}, saveStatus: ${_this.saveStatus}, turns: ${_this.turns}, partialTranscript: ${_this.partialTranscript}, scenario: ${_this.scenario}, feedback: ${_this.feedback}, pendingRetryText: ${_this.pendingRetryText}, errorMessage: ${_this.errorMessage})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ConversationStateCopyWith<$Res>  {
   factory $ConversationStateCopyWith(ConversationState value, $Res Function(ConversationState) _then) = _$ConversationStateCopyWithImpl;
 @useResult
 $Res call({
- ViewStatus status, ConversationPhase phase, ViewStatus reportStatus, ViewStatus saveStatus, List<ChatTurnModel> turns, String partialTranscript, bool speechAvailable, ScenarioModel? scenario, SessionFeedbackModel? feedback, String? pendingRetryText, String? errorMessage
+ ViewStatus status, ConversationPhase phase, ViewStatus reportStatus, ViewStatus saveStatus, List<ChatTurnModel> turns, String partialTranscript, ScenarioModel? scenario, SessionFeedbackModel? feedback, String? pendingRetryText, String? errorMessage
 });
 
 
@@ -68,7 +68,7 @@ class _$ConversationStateCopyWithImpl<$Res>
 
 /// Create a copy of ConversationState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? phase = null,Object? reportStatus = null,Object? saveStatus = null,Object? turns = null,Object? partialTranscript = null,Object? speechAvailable = null,Object? scenario = freezed,Object? feedback = freezed,Object? pendingRetryText = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? phase = null,Object? reportStatus = null,Object? saveStatus = null,Object? turns = null,Object? partialTranscript = null,Object? scenario = freezed,Object? feedback = freezed,Object? pendingRetryText = freezed,Object? errorMessage = freezed,}) {
   return _then(ConversationState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ViewStatus,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
@@ -76,8 +76,7 @@ as ConversationPhase,reportStatus: null == reportStatus ? _self.reportStatus : r
 as ViewStatus,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as ViewStatus,turns: null == turns ? _self.turns : turns // ignore: cast_nullable_to_non_nullable
 as List<ChatTurnModel>,partialTranscript: null == partialTranscript ? _self.partialTranscript : partialTranscript // ignore: cast_nullable_to_non_nullable
-as String,speechAvailable: null == speechAvailable ? _self.speechAvailable : speechAvailable // ignore: cast_nullable_to_non_nullable
-as bool,scenario: freezed == scenario ? _self.scenario : scenario // ignore: cast_nullable_to_non_nullable
+as String,scenario: freezed == scenario ? _self.scenario : scenario // ignore: cast_nullable_to_non_nullable
 as ScenarioModel?,feedback: freezed == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
 as SessionFeedbackModel?,pendingRetryText: freezed == pendingRetryText ? _self.pendingRetryText : pendingRetryText // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -190,10 +189,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  bool speechAvailable,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConversationState() when $default != null:
-return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.speechAvailable,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
+return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -211,10 +210,10 @@ return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  bool speechAvailable,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _ConversationState():
-return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.speechAvailable,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
+return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -231,10 +230,10 @@ return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  bool speechAvailable,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ViewStatus status,  ConversationPhase phase,  ViewStatus reportStatus,  ViewStatus saveStatus,  List<ChatTurnModel> turns,  String partialTranscript,  ScenarioModel? scenario,  SessionFeedbackModel? feedback,  String? pendingRetryText,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _ConversationState() when $default != null:
-return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.speechAvailable,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
+return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_that.turns,_that.partialTranscript,_that.scenario,_that.feedback,_that.pendingRetryText,_that.errorMessage);case _:
   return null;
 
 }
@@ -246,7 +245,7 @@ return $default(_that.status,_that.phase,_that.reportStatus,_that.saveStatus,_th
 
 
 class _ConversationState extends ConversationState {
-  const _ConversationState({this.status = ViewStatus.initial, this.phase = ConversationPhase.idle, this.reportStatus = ViewStatus.initial, this.saveStatus = ViewStatus.initial,  List<ChatTurnModel> turns = const <ChatTurnModel>[], this.partialTranscript = '', this.speechAvailable = false, this.scenario, this.feedback, this.pendingRetryText, this.errorMessage}): _turns = turns,super._();
+  const _ConversationState({this.status = ViewStatus.initial, this.phase = ConversationPhase.idle, this.reportStatus = ViewStatus.initial, this.saveStatus = ViewStatus.initial,  List<ChatTurnModel> turns = const <ChatTurnModel>[], this.partialTranscript = '', this.scenario, this.feedback, this.pendingRetryText, this.errorMessage}): _turns = turns,super._();
   
 
 @override@JsonKey() final  ViewStatus status;
@@ -261,7 +260,6 @@ class _ConversationState extends ConversationState {
 }
 
 @override@JsonKey() final  String partialTranscript;
-@override@JsonKey() final  bool speechAvailable;
 @override final  ScenarioModel? scenario;
 @override final  SessionFeedbackModel? feedback;
 @override final  String? pendingRetryText;
@@ -277,18 +275,18 @@ _$ConversationStateCopyWith<_ConversationState> get copyWith => __$ConversationS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversationState&&(identical(other.status, status) || other.status == status)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.reportStatus, reportStatus) || other.reportStatus == reportStatus)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&const DeepCollectionEquality().equals(other.turns, _turns)&&(identical(other.partialTranscript, partialTranscript) || other.partialTranscript == partialTranscript)&&(identical(other.speechAvailable, speechAvailable) || other.speechAvailable == speechAvailable)&&(identical(other.scenario, scenario) || other.scenario == scenario)&&(identical(other.feedback, feedback) || other.feedback == feedback)&&(identical(other.pendingRetryText, pendingRetryText) || other.pendingRetryText == pendingRetryText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversationState&&(identical(other.status, status) || other.status == status)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.reportStatus, reportStatus) || other.reportStatus == reportStatus)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&const DeepCollectionEquality().equals(other.turns, _turns)&&(identical(other.partialTranscript, partialTranscript) || other.partialTranscript == partialTranscript)&&(identical(other.scenario, scenario) || other.scenario == scenario)&&(identical(other.feedback, feedback) || other.feedback == feedback)&&(identical(other.pendingRetryText, pendingRetryText) || other.pendingRetryText == pendingRetryText)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,phase,reportStatus,saveStatus,const DeepCollectionEquality().hash(_turns),partialTranscript,speechAvailable,scenario,feedback,pendingRetryText,errorMessage);
+    return Object.hash(runtimeType,status,phase,reportStatus,saveStatus,const DeepCollectionEquality().hash(_turns),partialTranscript,scenario,feedback,pendingRetryText,errorMessage);
 }
 
 @override
 String toString() {
-    return 'ConversationState(status: $status, phase: $phase, reportStatus: $reportStatus, saveStatus: $saveStatus, turns: $turns, partialTranscript: $partialTranscript, speechAvailable: $speechAvailable, scenario: $scenario, feedback: $feedback, pendingRetryText: $pendingRetryText, errorMessage: $errorMessage)';
+    return 'ConversationState(status: $status, phase: $phase, reportStatus: $reportStatus, saveStatus: $saveStatus, turns: $turns, partialTranscript: $partialTranscript, scenario: $scenario, feedback: $feedback, pendingRetryText: $pendingRetryText, errorMessage: $errorMessage)';
 }
 
 
@@ -299,7 +297,7 @@ abstract mixin class _$ConversationStateCopyWith<$Res> implements $ConversationS
   factory _$ConversationStateCopyWith(_ConversationState value, $Res Function(_ConversationState) _then) = __$ConversationStateCopyWithImpl;
 @override @useResult
 $Res call({
- ViewStatus status, ConversationPhase phase, ViewStatus reportStatus, ViewStatus saveStatus, List<ChatTurnModel> turns, String partialTranscript, bool speechAvailable, ScenarioModel? scenario, SessionFeedbackModel? feedback, String? pendingRetryText, String? errorMessage
+ ViewStatus status, ConversationPhase phase, ViewStatus reportStatus, ViewStatus saveStatus, List<ChatTurnModel> turns, String partialTranscript, ScenarioModel? scenario, SessionFeedbackModel? feedback, String? pendingRetryText, String? errorMessage
 });
 
 
@@ -316,7 +314,7 @@ class __$ConversationStateCopyWithImpl<$Res>
 
 /// Create a copy of ConversationState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? phase = null,Object? reportStatus = null,Object? saveStatus = null,Object? turns = null,Object? partialTranscript = null,Object? speechAvailable = null,Object? scenario = freezed,Object? feedback = freezed,Object? pendingRetryText = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? phase = null,Object? reportStatus = null,Object? saveStatus = null,Object? turns = null,Object? partialTranscript = null,Object? scenario = freezed,Object? feedback = freezed,Object? pendingRetryText = freezed,Object? errorMessage = freezed,}) {
   return _then(_ConversationState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ViewStatus,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
@@ -324,8 +322,7 @@ as ConversationPhase,reportStatus: null == reportStatus ? _self.reportStatus : r
 as ViewStatus,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as ViewStatus,turns: null == turns ? _self._turns : turns // ignore: cast_nullable_to_non_nullable
 as List<ChatTurnModel>,partialTranscript: null == partialTranscript ? _self.partialTranscript : partialTranscript // ignore: cast_nullable_to_non_nullable
-as String,speechAvailable: null == speechAvailable ? _self.speechAvailable : speechAvailable // ignore: cast_nullable_to_non_nullable
-as bool,scenario: freezed == scenario ? _self.scenario : scenario // ignore: cast_nullable_to_non_nullable
+as String,scenario: freezed == scenario ? _self.scenario : scenario // ignore: cast_nullable_to_non_nullable
 as ScenarioModel?,feedback: freezed == feedback ? _self.feedback : feedback // ignore: cast_nullable_to_non_nullable
 as SessionFeedbackModel?,pendingRetryText: freezed == pendingRetryText ? _self.pendingRetryText : pendingRetryText // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
