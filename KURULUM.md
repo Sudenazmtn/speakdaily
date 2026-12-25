@@ -9,13 +9,12 @@ Firebase'e ulaşılamazsa ya da App Check etkinleşmezse uygulama **demo modunda
 ```bash
 flutter pub get
 dart pub global activate rps
-rps gen
 flutter run -d chrome --dart-define-from-file=config/app_check.local.json
 ```
 
-`config/app_check.local.json` App Check debug token'ını içerir ve **repoya girmez** (`.gitignore`). Yeni bir bilgisayarda `config/app_check.example.json`'ı kopyalayıp kendi token'ını yaz.
+`config/app_check.local.json` App Check debug token'ını içerir ve **repoya girmez** (`.gitignore`). Yeni bir bilgisayarda `config/app_check.example.json`'ı bu adla kopyalayıp `APP_CHECK_DEBUG_TOKEN` alanına kendi token'ını yaz; token'ı Firebase'e kaydetmek için bkz. § 3, App Check. Üretilen kod (`*.freezed.dart`, `*.g.dart`) repodadır; `rps gen` yalnızca model, state ya da route değişince gerekir.
 
-Mikrofon için gerçek bir telefon ya da Chrome kullan; emülatörlerde konuşma tanıma çoğu zaman çalışmaz. Konuşma tanıma yoksa klavyeyle devam edebilirsin.
+Mikrofon için gerçek bir telefon ya da Chrome kullan; emülatörlerde konuşma tanıma çoğu zaman çalışmaz. Konuşma tanıma yoksa ya da mikrofona izin verilmezse uygulama nedenini gösterir; klavyeyle devam edebilirsin.
 
 ## 2. CLI ile yapılanlar (tekrar gerekirse)
 
@@ -77,6 +76,6 @@ Web release derlemesi reCAPTCHA anahtarı olmadan canlı moda geçmez. Release d
 - **Seslendirme:** AI cevapları Gemini TTS ile seslendirilir. Ücretsiz (Spark) planda TTS kotası dakikada birkaç istekle sınırlıdır; kota dolunca uygulama cihaz sesine düşer. Gerçek kullanıcılara açmadan önce projeyi **Blaze** planına geçir.
 
 - Uygulamada **Gemini API anahtarı yok**. Erişim Firebase AI Logic proxy'si ve App Check ile korunur. `firebase_options.dart` içindeki Firebase anahtarı bir şifre değil, proje kimliğidir. Google Cloud Console'da bu anahtarı paket adı / alan adıyla sınırlamak iyi olur.
-- iOS: Firebase SDK güncel sürümlerde iOS 15+ ister. Gerekirse `ios/Podfile` içinde `platform :ios, '15.0'` ayarla.
-- Oturum sınırı (20 tur), metin uzunluğu ve günlük hedef `lib/product/utils/constants/app_constants.dart` içinde.
-- Kodlama kuralları `.claude/skills/` altındaki SpeakDaily skill'lerindedir; özet için `README.md`.
+- iOS: Firebase SDK güncel sürümlerde iOS 15+ ister. `ios/Podfile` ilk iOS derlemesinde oluşur; gerekirse içinde `platform :ios, '15.0'` ayarla.
+- Oturum sınırı (20 tur), metin uzunluğu ve günlük hedef `lib/product/utils/constants/app_constants.dart` içinde; Remote Config'e ulaşılamazsa kullanılan varsayılan modeller `lib/product/utils/constants/app_ai_constants.dart` içinde.
+- Kodlama kuralları `.claude/skills/` altındaki SpeakDaily skill'lerindedir; özet için [`README.md`](README.md).
