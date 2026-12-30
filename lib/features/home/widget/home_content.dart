@@ -4,6 +4,7 @@ import 'package:speakdaily/features/home/cubit/home_state.dart';
 import 'package:speakdaily/features/home/mixin/home_navigation_mixin.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
 import 'package:speakdaily/features/home/widget/demo_banner.dart';
+import 'package:speakdaily/features/home/widget/history_shortcut_card.dart';
 import 'package:speakdaily/features/home/widget/home_header.dart';
 import 'package:speakdaily/features/home/widget/home_section.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
@@ -51,6 +52,11 @@ final class HomeContent extends StatelessWidget with HomeNavigationMixin {
             icon: AppIcons.mic,
             onPressed: () => openScenario(context, state.quickStartScenario),
           ),
+        ),
+        const SizedBox(height: AppSizes.m),
+        FadeSlideIn(
+          delay: HomeSection.history.delay,
+          child: const HistoryShortcutCard(),
         ),
         const SizedBox(height: AppSizes.xxxl),
         FadeSlideIn(

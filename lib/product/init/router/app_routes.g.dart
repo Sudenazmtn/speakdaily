@@ -9,6 +9,7 @@ part of 'app_routes.dart';
 List<RouteBase> get $appRoutes => [
   $homeRoute,
   $conversationRoute,
+  $historyRoute,
   $welcomeRoute,
   $loginRoute,
   $registerRoute,
@@ -58,6 +59,32 @@ mixin $ConversationRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/conversation/${Uri.encodeComponent(_self.scenarioId)}',
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $historyRoute => GoRouteData.$route(
+  path: '/history',
+  hasOverriddenOnExit: false,
+  factory: $HistoryRoute._fromState,
+);
+
+mixin $HistoryRoute on GoRouteData {
+  static HistoryRoute _fromState(GoRouterState state) => const HistoryRoute();
+
+  @override
+  String get location => GoRouteData.$location('/history');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -5,6 +5,7 @@ enum HomeSection {
   demoBanner,
   goal,
   quickStart,
+  history,
   scenarios;
 
   Duration get delay => AppDurations.staggerStep * index;

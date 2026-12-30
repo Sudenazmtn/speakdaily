@@ -21,6 +21,7 @@ final class AppLogTags {
   static const conversationSpeech = 'Conversation.speech';
   static const conversationStart = 'Conversation.start';
   static const conversationStop = 'Conversation.stop';
+  static const historyLoad = 'History.load';
   static const homeLoad = 'Home.load';
   static const recorderOpen = 'Recorder.open';
   static const recorderWrite = 'Recorder.write';

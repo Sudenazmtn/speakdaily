@@ -10,6 +10,7 @@ void main() {
   test('signed-out users are sent to welcome from protected pages', () {
     expect(resolve(AuthStatus.signedOut, HomeRoute.path), WelcomeRoute.path);
     expect(resolve(AuthStatus.signedOut, AccountRoute.path), WelcomeRoute.path);
+    expect(resolve(AuthStatus.signedOut, HistoryRoute.path), WelcomeRoute.path);
     expect(
       resolve(AuthStatus.signedOut, '/conversation/cafe'),
       WelcomeRoute.path,
