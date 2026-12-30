@@ -2,8 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/models/session_feedback_model.dart';
+import 'package:speakdaily/product/models/session_record_model.dart';
 import 'package:speakdaily/product/services/auth/auth_service.dart';
 import 'package:speakdaily/product/services/session/session_service.dart';
+import 'package:speakdaily/product/utils/constants/app_constants.dart';
 import 'package:speakdaily/product/utils/enums/firebase_enum.dart';
 
 final class FirestoreSessionService implements SessionService {
@@ -59,5 +61,20 @@ final class FirestoreSessionService implements SessionService {
       FirebaseField.feedback.name: feedback.toJson(),
       FirebaseField.completedAt.name: FieldValue.serverTimestamp(),
     });
+  }
+
+  @override
+  Future<List<SessionRecordModel>> getCompletedSessions() async {
+    final snapshot = await _sessions
+        .orderBy(FirebaseField.completedAt.name, descending: true)
+        .limit(AppConstants.maxHistorySessions)
+        .get();
+    return [
+      for (final doc in snapshot.docs)
+        SessionRecordModel.fromJson({
+          ...doc.data(),
+          FirebaseField.id.name: doc.id,
+        }),
+    ];
   }
 }

@@ -5,6 +5,7 @@ enum Collections {
 }
 
 enum FirebaseField {
+  id,
   scenarioId,
   level,
   status,
