@@ -26,6 +26,7 @@ Flutter · Firebase · Gemini — iOS, Android ve web
 - **Dört senaryo:** Kafede sipariş (A2), iş görüşmesi (B2), yeni biriyle tanışma (B1) ve havalimanı (B1).
 - **Doğal ses:** Cevaplar Gemini sesiyle okunur; bu ses kullanılamazsa cihazın İngilizce sesi devreye girer.
 - **Oturum raporu:** Konuşma bitince dil bilgisi hataların, daha doğal ifadeler, yeni kelimeler ve ipuçları Türkçe açıklamalarla gelir.
+- **Geçmiş konuşmalar:** Tamamladığın son 50 konuşmayı listele, raporlarını yeniden aç.
 - **Günlük hedef ve seri:** Her gün 10 dakikalık hedefini ve kaç gündür ara vermediğini takip et.
 - **Hesap açmadan başla:** Misafir olarak dene, sonra e-posta ya da Google ile hesap aç; ilerlemen hesabına taşınır.
 
@@ -96,6 +97,7 @@ lib/
 │   ├── account/           # Misafirden hesaba geçiş, çıkış
 │   ├── home/              # Günlük hedef, seri, senaryolar
 │   ├── conversation/      # Tur motoru (ConversationCubit) + animasyonlu ekran
+│   ├── history/           # Geçmiş konuşmalar ve raporları
 │   └── session_report/    # Oturum raporu (sheet)
 └── product/
     ├── components/        # Ortak UI: AppButton, AppSheet, GlassCard, AuroraBackground…

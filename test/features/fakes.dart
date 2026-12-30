@@ -3,8 +3,10 @@ import 'package:speakdaily/product/models/chat_turn_model.dart';
 import 'package:speakdaily/product/models/progress_model.dart';
 import 'package:speakdaily/product/models/scenario_model.dart';
 import 'package:speakdaily/product/models/session_feedback_model.dart';
+import 'package:speakdaily/product/models/session_record_model.dart';
 import 'package:speakdaily/product/services/ai/conversation_ai_service.dart';
 import 'package:speakdaily/product/services/progress/progress_service.dart';
+import 'package:speakdaily/product/services/session/session_service.dart';
 import 'package:speakdaily/product/services/speech/speech_service.dart';
 import 'package:speakdaily/product/utils/error/conversation_exception.dart';
 
@@ -106,4 +108,33 @@ final class CountingProgressService implements ProgressService {
 
   @override
   Future<void> recordPractice(Duration practice) async {}
+}
+
+final class FakeSessionHistory implements SessionService {
+  new({this.error});
+
+  Exception? error;
+
+  @override
+  String newSessionId() => 'fake';
+
+  @override
+  Future<void> createSession(String sessionId, ScenarioModel scenario) async {}
+
+  @override
+  Future<void> addTurn(String sessionId, ChatTurnModel turn) async {}
+
+  @override
+  Future<void> completeSession(
+    String sessionId, {
+    required SessionFeedbackModel feedback,
+    required Duration duration,
+  }) async {}
+
+  @override
+  Future<List<SessionRecordModel>> getCompletedSessions() async {
+    final error = this.error;
+    if (error != null) throw error;
+    return const [];
+  }
 }

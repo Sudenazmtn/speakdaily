@@ -13,6 +13,7 @@ final class AppIcons {
   static const IconData close = Icons.close_rounded;
   static const IconData chevronRight = Icons.chevron_right_rounded;
   static const IconData schedule = Icons.schedule_rounded;
+  static const IconData history = Icons.history_rounded;
   static const IconData streak = Icons.local_fire_department_rounded;
   static const IconData demo = Icons.science_rounded;
   static const IconData sparkle = Icons.auto_awesome_rounded;

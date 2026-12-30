@@ -6,6 +6,7 @@ import 'package:speakdaily/features/auth/view/login_view.dart';
 import 'package:speakdaily/features/auth/view/register_view.dart';
 import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
+import 'package:speakdaily/features/history/view/history_view.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/product/init/router/app_page.dart';
 
@@ -29,6 +30,16 @@ final class ConversationRoute extends GoRouteData with $ConversationRoute {
   @override
   AppPage buildPage(BuildContext context, GoRouterState state) {
     return AppPage(child: ConversationView(scenarioId: scenarioId));
+  }
+}
+
+@TypedGoRoute<HistoryRoute>(path: HistoryRoute.path)
+final class HistoryRoute extends GoRouteData with $HistoryRoute {
+  const new();
+  static const String path = '/history';
+  @override
+  AppPage buildPage(BuildContext context, GoRouterState state) {
+    return AppPage(child: const HistoryView());
   }
 }
 

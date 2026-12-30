@@ -127,5 +127,11 @@
   "errors_invalidEmail": "E-posta adresi geçersiz.",
   "errors_userDisabled": "Bu hesap devre dışı bırakılmış.",
   "errors_providerDisabled": "Bu giriş yöntemi şu an kullanılamıyor.",
-  "errors_accountExists": "Bu hesap başka bir girişe bağlı. Giriş yapmayı dene."
+  "errors_accountExists": "Bu hesap başka bir girişe bağlı. Giriş yapmayı dene.",
+  "history_title": "Geçmiş konuşmalar",
+  "history_subtitle": "Eski raporlarına yeniden göz at",
+  "history_emptyTitle": "Henüz tamamlanan konuşman yok",
+  "history_emptyBody": "Bir konuşmayı bitirdiğinde raporu burada saklanır.",
+  "history_turns": "{} tur",
+  "history_unknownScenario": "Konuşma"
 }

@@ -132,4 +132,10 @@ abstract class LocaleKeys {
   static const errors_userDisabled = 'errors_userDisabled';
   static const errors_providerDisabled = 'errors_providerDisabled';
   static const errors_accountExists = 'errors_accountExists';
+  static const history_title = 'history_title';
+  static const history_subtitle = 'history_subtitle';
+  static const history_emptyTitle = 'history_emptyTitle';
+  static const history_emptyBody = 'history_emptyBody';
+  static const history_turns = 'history_turns';
+  static const history_unknownScenario = 'history_unknownScenario';
 }

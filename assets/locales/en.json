@@ -127,5 +127,11 @@
   "errors_invalidEmail": "Invalid email address.",
   "errors_userDisabled": "This account has been disabled.",
   "errors_providerDisabled": "This sign-in method isn't available right now.",
-  "errors_accountExists": "This account is linked to another sign-in. Try signing in."
+  "errors_accountExists": "This account is linked to another sign-in. Try signing in.",
+  "history_title": "Past conversations",
+  "history_subtitle": "Look back at your earlier reports",
+  "history_emptyTitle": "No finished conversations yet",
+  "history_emptyBody": "When you finish a conversation, its report is kept here.",
+  "history_turns": "{} turns",
+  "history_unknownScenario": "Conversation"
 }

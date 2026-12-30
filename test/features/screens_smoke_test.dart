@@ -16,8 +16,12 @@ import 'package:speakdaily/features/auth/view/welcome_view.dart';
 import 'package:speakdaily/features/conversation/view/conversation_view.dart';
 import 'package:speakdaily/features/conversation/widget/leave_session_sheet.dart';
 import 'package:speakdaily/features/conversation/widget/text_reply_bar.dart';
+import 'package:speakdaily/features/history/view/history_view.dart';
+import 'package:speakdaily/features/history/widget/history_card.dart';
+import 'package:speakdaily/features/history/widget/history_empty.dart';
 import 'package:speakdaily/features/home/view/home_view.dart';
 import 'package:speakdaily/features/home/widget/daily_goal_card.dart';
+import 'package:speakdaily/features/home/widget/history_shortcut_card.dart';
 import 'package:speakdaily/features/home/widget/scenario_card.dart';
 import 'package:speakdaily/features/session_report/view/session_report_view.dart';
 import 'package:speakdaily/features/splash/view/splash_view.dart';
@@ -25,6 +29,7 @@ import 'package:speakdaily/product/components/button/app_button.dart';
 import 'package:speakdaily/product/components/chat/chat_bubble.dart';
 import 'package:speakdaily/product/components/feedback/error_retry.dart';
 import 'package:speakdaily/product/init/config/app_runtime.dart';
+import 'package:speakdaily/product/init/data/scenario_catalog.dart';
 import 'package:speakdaily/product/init/di/service_locator.dart';
 import 'package:speakdaily/product/init/router/app_routes.dart';
 import 'package:speakdaily/product/init/theme/app_theme.dart';
@@ -108,6 +113,7 @@ void main() {
                 routes: [
                   GoRoute(path: '/', builder: (_, _) => screen),
                   $conversationRoute,
+                  $historyRoute,
                 ],
               ),
             ),
@@ -128,7 +134,11 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(DailyGoalCard), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byType(ScenarioCard).last,
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is ScenarioCard &&
+            widget.scenario == ScenarioCatalog.all.last,
+      ),
       300,
       scrollable: find.byType(Scrollable).first,
     );
@@ -261,6 +271,53 @@ void main() {
 
     expect(find.byType(LeaveSessionSheet), findsNothing);
     expect(find.byType(SessionReportView), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  Future<void> openHistory(WidgetTester tester) async {
+    await pumpScreen(tester, const HomeView());
+    await tester.scrollUntilVisible(
+      find.byType(HistoryShortcutCard),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(settle);
+    await tapAndSettle(tester, find.byType(HistoryShortcutCard));
+  }
+
+  testWidgets('history is empty before the first finished conversation', (
+    tester,
+  ) async {
+    await openHistory(tester);
+
+    expect(find.byType(HistoryEmpty), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tapAndSettle(tester, find.byIcon(AppIcons.back));
+    expect(find.byType(HistoryView), findsNothing);
+    expect(find.byType(HistoryShortcutCard), findsOneWidget);
+  });
+
+  testWidgets('history lists repeated scenarios and reopens a report', (
+    tester,
+  ) async {
+    final sessions = getIt<SessionService>();
+    for (final id in ['first', 'second']) {
+      await sessions.createSession(id, ScenarioCatalog.all.first);
+      await sessions.completeSession(
+        id,
+        feedback: FakeConversationAi.feedback,
+        duration: const Duration(minutes: 3),
+      );
+    }
+    await openHistory(tester);
+
+    expect(find.byType(HistoryCard), findsNWidgets(2));
+    expect(tester.takeException(), isNull);
+
+    await tapAndSettle(tester, find.byType(HistoryCard).first);
+    expect(find.byType(SessionReportView), findsOneWidget);
+    expect(find.text(FakeConversationAi.feedback.summary), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
